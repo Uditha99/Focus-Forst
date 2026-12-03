@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Forest — Study Timer &amp; Analytics Sanctuary</title>
+  <meta name="theme-color" content="#08140e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <link id="dynamicManifestLink" rel="manifest" href="" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #33a378;
+      --bg-elevated: rgba(16, 61, 44, 0.78);
+      --bg-card-solid: #134a35;
+      --bg-pill: rgba(255, 255, 255, 0.14);
+      --bg-pill-hover: rgba(255, 255, 255, 0.22);
+      --border-subtle: rgba(220, 252, 238, 0.24);
+      --border-strong: rgba(255, 255, 255, 0.55);
+      --text-primary: #ffffff;
+      --text-secondary: #dcfce7;
+      --text-muted: #a7f3d0;
+      --accent-emerald: #ffffff;
+      --accent-glow: rgba(220, 252, 231, 0.35);
+      --stage-bg: radial-gradient(circle at 50% 42%, #86efac 0%, #44b78b 46%, #2a926d 100%);
+    }
+
+    html.light {
+      --bg-base: #e7f6ef;
+      --bg-elevated: rgba(255, 255, 255, 0.94);
+      --bg-card-solid: #ffffff;
+      --bg-pill: rgba(20, 92, 65, 0.08);
+      --bg-pill-hover: rgba(20, 92, 65, 0.15);
+      --border-subtle: rgba(20, 92, 65, 0.16);
+      --border-strong: rgba(42, 146, 109, 0.48);
+      --text-primary: #0d3828;
+      --text-secondary: #1b5941;
+      --text-muted: #2e7d5d;
+      --accent-emerald: #2a926d;
+      --accent-glow: rgba(59, 176, 131, 0.24);
+      --stage-bg: radial-gradient(circle at 50% 42%, #ecfdf5 0%, #bcead5 56%, #88d4b4 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(180deg, #43b689 0%, #33a378 48%, #268965 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html.light body {
+      background-image:
+        linear-gradient(180deg, #effaf4 0%, #dff3e9 55%, #cce9dc 100%);
+    }
+
+    html.light {
+      --bg-base: #eef5f0;
+      --bg-elevated: rgba(255, 255, 255, 0.92);
+      --bg-card-solid: #ffffff;
+      --bg-pill: rgba(13, 40, 30, 0.06);
+      --bg-pill-hover: rgba(13, 40, 30, 0.12);
+      --border-subtle: rgba(13, 40, 30, 0.14);
+      --border-strong: rgba(13, 148, 104, 0.42);
+      --text-primary: #0b241b;
+      --text-secondary: #1e4637;
+      --text-muted: #3b6957;
+      --accent-emerald: #0d9468;
+      --accent-glow: rgba(13, 148, 104, 0.18);
+      --stage-bg: radial-gradient(circle at 50% 42%, #dff2e7 0%, #cbe4d6 85%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse at 12% 0%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(ellipse at 88% 12%, rgba(5, 150, 105, 0.11), transparent 45%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .glass-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 1.5rem;
+      box-shadow: 0 18px 45px -18px rgba(0, 0, 0, 0.38);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .glass-pill {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .glass-pill:hover {
+      background: var(--bg-pill-hover);
+      border-color: var(--border-strong);
+    }
+
+    .text-theme-primary {
+      color: var(--text-primary);
+    }
+
+    .text-theme-secondary {
+      color: var(--text-secondary);
+    }
+
+    .text-theme-muted {
+      color: var(--text-muted);
+    }
+
+    /* Full-Screen Zen Focus Mode when tree is actively growing */
+    body.zen-focus-active {
+      overflow: hidden;
+    }
+
+    body.zen-focus-active #appHeader,
+    body.zen-focus-active #timerControlsColumn,
+    body.zen-focus-active #tab-grove,
+    body.zen-focus-active #tab-analytics,
+    body.zen-focus-active #sharedPromoFooter {
+      display: none !important;
+    }
+
+    body.zen-focus-active #mainContainer {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    body.zen-focus-active #tab-timer {
+      display: block !important;
+      height: 100dvh !important;
+    }
+
+    body.zen-focus-active #timerLayoutGrid {
+      display: block !important;
+      height: 100dvh !important;
+    }
+
+    body.zen-focus-active #treeGrowthStageCard {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(1rem, 3vh, 2rem) 1.25rem;
+      background: var(--stage-bg);
+    }
+
+    body.zen-focus-active #treeRingWrapper {
+      width: min(64vw, 42vh, 330px);
+      height: min(64vw, 42vh, 330px);
+    }
+
+    body.zen-focus-active #zenFocusControlDock {
+      display: flex !important;
+    }
+
+    /* Botanical Animations */
+    @keyframes treeSwayGentle {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    @keyframes palmBreeze {
+      0%, 100% { transform: rotate(-2.5deg) skewX(-1deg); }
+      50% { transform: rotate(2.5deg) skewX(1deg); }
+    }
+
+    @keyframes petalDrift {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
+      50% { transform: translate(8px, 14px) rotate(95deg); opacity: 0.75; }
+      100% { transform: translate(-4px, 28px) rotate(185deg); opacity: 0; }
+    }
+
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-9px) scale(1.25); opacity: 0.95; }
+    }
+
+    @keyframes crystalShimmer {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .anim-tree-sway {
+      transform-origin: 120px 186px;
+      animation: treeSwayGentle 5.2s ease-in-out infinite;
+    }
+
+    .anim-palm-sway {
+      transform-origin: 120px 186px;
+      animation: palmBreeze 4.4s ease-in-out infinite;
+    }
+
+    .anim-petal-1 { animation: petalDrift 4.8s ease-in-out infinite; }
+    .anim-petal-2 { animation: petalDrift 5.6s ease-in-out 1.4s infinite; }
+    .anim-firefly { animation: fireflyFloat 3.6s ease-in-out infinite; }
+    .anim-crystal { animation: crystalShimmer 3.2s ease-in-out infinite; }
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.24);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ecfdf5;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+    }
+
+    /* Light Mode High-Contrast Refinements */
+    html.light .preset-btn {
+      background: rgba(13, 40, 30, 0.06);
+      color: #0b241b;
+      border-color: rgba(13, 40, 30, 0.14);
+    }
+    html.light .preset-btn.active-preset {
+      background: #0d9468 !important;
+      color: #ffffff !important;
+      border-color: #0d9468 !important;
+    }
+    html.light input[type="text"],
+    html.light input[type="number"],
+    html.light select {
+      background-color: #ffffff !important;
+      color: #0b241b !important;
+      border-color: rgba(13, 40, 30, 0.2) !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Top Sanctuary Header -->
+  <header id="appHeader" class="sticky top-0 z-40 border-b border-white/20 backdrop-blur-xl bg-[#278964]/85 light:bg-white/85">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50">
+          <i data-lucide="trees" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-theme-primary">Focus Forest</h1>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">A/L Sanctuary</span>
+          </div>
+          <p class="text-xs text-theme-muted hidden sm:block">Deep Focus Timer &amp; Isometric Botanical Analytics</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 p-1 rounded-2xl glass-pill">
+        <button type="button" data-tab="timer" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs bg-emerald-500 text-slate-950 font-bold shadow-md transition">
+          Focus Timer
+        </button>
+        <button type="button" data-tab="grove" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs text-theme-secondary transition">
+          Forest Grove
+        </button>
+        <button type="button" data-tab="analytics" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs text-theme-secondary transition">
+          Study Rhythm &amp; Log
+        </button>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-2">
+        <button id="headerManageSubjectsBtn" type="button" class="glass-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="sprout" class="w-3.5 h-3.5 text-emerald-300"></i>
+          <span>Subjects</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="glass-pill p-2 rounded-xl" title="Switch Light / Dark Theme">
+          <i id="themeToggleIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Sanctuary Container -->
+  <main id="mainContainer" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: FOCUS TIMER & BOTANICAL TREE STAGE                           -->
+    <!-- =================================================================== -->
+    <section id="tab-timer" class="tab-section">
+      <div id="timerLayoutGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left Column: Growing Botanical Stage -->
+        <div id="treeGrowthStageCard" class="lg:col-span-7 glass-card p-6 sm:p-8 flex flex-col items-center justify-between relative overflow-hidden" style="background: var(--stage-bg);">
+          <!-- Top Stage Status Row -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 z-10">
+            <span id="treeStageBadge" class="px-3.5 py-1.5 rounded-full bg-black/25 border border-white/25 text-xs font-bold text-white backdrop-blur-md">
+              Stage 1 · Dormant Seed
+            </span>
+            <div class="flex items-center gap-2">
+              <button id="stageSpeciesPickerBtn" type="button" title="Change Tree Species for Current Subject"
+                      class="px-3.5 py-1.5 rounded-full bg-black/25 hover:bg-black/40 border border-white/25 text-xs font-bold text-white backdrop-blur-md flex items-center gap-1.5 transition cursor-pointer">
+                <span id="treeSpeciesBadge">Ice Crystal Bloom</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+              </button>
+              <span id="treeProgressPctBadge" class="px-3 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-mono font-extrabold text-white">
+                0%
+              </span>
+            </div>
+          </div>
+
+          <!-- Central Luminous Ring & SVG Tree -->
+          <div id="treeRingWrapper" class="relative w-64 h-64 sm:w-72 sm:h-72 my-4 flex items-center justify-center">
+            <svg viewBox="0 0 260 260" class="w-full h-full -rotate-90 drop-shadow-2xl">
+              <circle cx="130" cy="130" r="114" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)" stroke-width="10" />
+              <circle id="timerProgressCircle" cx="130" cy="130" r="114" fill="none" stroke="#ffffff" stroke-width="10"
+                      stroke-linecap="round" stroke-dasharray="716.28" stroke-dashoffset="716.28"
+                      style="transition: stroke-dashoffset 0.5s ease;" />
+            </svg>
+            <div id="treeSvgStageContainer" class="absolute inset-4 flex items-center justify-center pointer-events-none"></div>
+          </div>
+
+          <!-- Countdown Readout & Active Subject -->
+          <div class="text-center z-10">
+            <div id="timerCountdownDisplay" class="font-mono text-5xl sm:text-6xl font-extrabold tracking-tight text-white drop-shadow">
+              45:00
+            </div>
+            <p class="text-xs sm:text-sm text-white/90 font-semibold mt-1">
+              Focusing on <span id="activeStageSubjectLabel" class="font-extrabold underline decoration-white/50">Combined Maths</span> · Auto-saves at 00:00
+            </p>
+          </div>
+
+          <!-- Full-Screen Zen Focus Mode Control Dock -->
+          <div id="zenFocusControlDock" class="hidden flex-wrap items-center justify-center gap-2.5 mt-4 z-20">
+            <button id="zenMinus1mBtn" type="button" onclick="adjustTimerByMinutes(-1)" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-white/25 text-white font-mono text-xs font-bold">
+              - 1m
+            </button>
+            <button id="zenPauseResumeBtn" type="button" onclick="startOrPauseTimer()" class="px-5 py-2.5 rounded-xl bg-white text-emerald-950 font-extrabold text-xs shadow-lg">
+              Pause
+            </button>
+            <button id="zenPlus1mBtn" type="button" onclick="adjustTimerByMinutes(1)" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 border border-white/25 text-white font-mono text-xs font-bold">
+              + 1m
+            </button>
+            <button id="zenHarvestBtn" type="button" onclick="plantSessionEarly()" class="px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">
+              Harvest Now
+            </button>
+            <button id="zenGiveUpBtn" type="button" onclick="giveUpOrResetSession()" class="px-3.5 py-2 rounded-xl bg-rose-500/85 text-white font-bold text-xs">
+              Give Up
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Subject, Duration & Ambient Soundscape Controls -->
+        <div id="timerControlsColumn" class="lg:col-span-5 flex flex-col gap-5">
+
+          <!-- Subject & Topic Note Card -->
+          <div class="glass-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-theme-secondary">1. Select Subject &amp; Species</h2>
+              <button id="cardManageSubjectsBtn" type="button" class="text-xs font-bold text-emerald-300 hover:underline">
+                + Add / Edit
+              </button>
+            </div>
+            <div id="subjectSelectorGrid" class="grid grid-cols-2 gap-2.5"></div>
+            <div>
+              <input id="sessionTopicInput" type="text" placeholder="Add study topic or past paper note (optional)..."
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/25 border border-white/20 text-xs text-theme-primary placeholder:text-white/50 focus:outline-none focus:border-white" />
+            </div>
+          </div>
+
+          <!-- Duration & Timer Action Card -->
+          <div class="glass-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-theme-secondary">2. Focus Duration</h2>
+              <span id="sliderDurationLabel" class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg glass-pill">45 min</span>
+            </div>
+
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+              <button type="button" data-mins="1" class="preset-btn py-2 rounded-xl glass-pill font-mono text-xs font-bold">1m</button>
+              <button type="button" data-mins="15" class="preset-btn py-2 rounded-xl glass-pill font-mono text-xs font-bold">15m</button>
+              <button type="button" data-mins="25" class="preset-btn py-2 rounded-xl glass-pill font-mono text-xs font-bold">25m</button>
+              <button type="button" data-mins="45" class="preset-btn active-preset py-2 rounded-xl bg-emerald-500 text-slate-950 font-mono text-xs font-extrabold">45m</button>
+              <button type="button" data-mins="60" class="preset-btn py-2 rounded-xl glass-pill font-mono text-xs font-bold">60m</button>
+              <button type="button" data-mins="90" class="preset-btn py-2 rounded-xl glass-pill font-mono text-xs font-bold">90m</button>
+              <button type="button" data-mins="120" class="preset-btn py-2 rounded-xl glass-pill font-mono text-xs font-bold">120m</button>
+            </div>
+
+            <input id="customDurationSlider" type="range" min="1" max="180" value="45" class="w-full h-2 cursor-pointer" />
+
+            <!-- Primary Start / Adjust / Reset Buttons -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="timerStartPauseBtn" type="button" class="flex-1 py-3 px-4 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span id="timerStartPauseLabel">Start Planting</span>
+              </button>
+              <button id="timerMinus1mBtn" type="button" class="px-3 py-3 rounded-2xl glass-pill font-mono text-xs font-bold" title="Decrease 1 minute">-1m</button>
+              <button id="timerPlus1mBtn" type="button" class="px-3 py-3 rounded-2xl glass-pill font-mono text-xs font-bold" title="Increase 1 minute">+1m</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="timerPlantEarlyBtn" type="button" class="flex-1 py-2 px-3 rounded-xl glass-pill text-xs font-bold hidden">
+                Harvest Early
+              </button>
+              <button id="timerGiveUpBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-200 text-xs font-bold hidden">
+                Abandon Tree
+              </button>
+            </div>
+          </div>
+
+          <!-- Ambient Nature Soundscape Card -->
+          <div class="glass-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-theme-secondary">3. Forest Soundscape</h2>
+              <button id="toggleChimeSoundBtn" type="button" class="glass-pill px-2.5 py-1 rounded-lg text-[11px] font-bold">
+                <span id="chimeSoundStatusLabel">Chime: On</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-2xl glass-pill space-y-2">
+                <div class="flex items-center justify-between">
+                  <button id="toggleRainBtn" type="button" class="text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="cloud-rain" class="w-4 h-4 text-sky-300"></i>
+                    <span>Gentle Rain</span>
+                  </button>
+                  <span id="rainStatusBadge" class="text-[10px] font-mono uppercase opacity-75">Off</span>
+                </div>
+                <input id="rainVolumeSlider" type="range" min="0" max="100" value="45" class="w-full h-1.5" />
+              </div>
+
+              <div class="p-3 rounded-2xl glass-pill space-y-2">
+                <div class="flex items-center justify-between">
+                  <button id="toggleWindBtn" type="button" class="text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="wind" class="w-4 h-4 text-emerald-300"></i>
+                    <span>Canopy Wind</span>
+                  </button>
+                  <span id="windStatusBadge" class="text-[10px] font-mono uppercase opacity-75">Off</span>
+                </div>
+                <input id="windVolumeSlider" type="range" min="0" max="100" value="40" class="w-full h-1.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 3D ISOMETRIC FOREST SANCTUARY GROVE                          -->
+    <!-- =================================================================== -->
+    <section id="tab-grove" class="tab-section hidden space-y-5">
+      <div class="glass-card p-5 sm:p-7">
+        <!-- Top Period & Filters Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-1 p-1 rounded-2xl glass-pill">
+            <button type="button" data-grove-period="day" class="grove-period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold">Day</button>
+            <button type="button" data-grove-period="week" class="grove-period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold">Week</button>
+            <button type="button" data-grove-period="month" class="grove-period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-emerald-950">Month</button>
+            <button type="button" data-grove-period="year" class="grove-period-btn px-3.5 py-1.5 rounded-xl text-xs font-bold">Year</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="groveSubjectFilter" class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-xs text-theme-primary">
+              <option value="ALL">All Subjects</option>
+            </select>
+            <select id="groveStatusFilter" class="px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-xs text-theme-primary">
+              <option value="ALL">All Trees</option>
+              <option value="healthy">Healthy Only</option>
+              <option value="withered">Withered Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date Navigation Row (< Nov 2026 ↩ >) -->
+        <div class="flex items-center justify-between max-w-md mx-auto mb-4 px-2">
+          <button id="grovePrevBtn" type="button" class="p-2 rounded-xl glass-pill" title="Previous Period">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <label class="relative cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-pill text-sm font-extrabold">
+              <span id="grovePeriodRangeLabel">Dec 2026</span>
+              <input id="groveQuickJumpInput" type="month" class="absolute inset-0 opacity-0 cursor-pointer" />
+            </label>
+            <button id="groveResetBtn" type="button" class="p-1.5 rounded-xl glass-pill" title="Return to Current Period">
+              <i data-lucide="undo-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <button id="groveNextBtn" type="button" class="p-2 rounded-xl glass-pill" title="Next Period">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- 3D Isometric Meadow Island Canvas -->
+        <div class="relative w-full max-w-2xl mx-auto py-4 flex flex-col items-center justify-center">
+          <div id="isometricForestIslandContainer" class="w-full flex items-center justify-center"></div>
+
+          <!-- Bottom-Right Healthy & Withered Counters -->
+          <div class="w-full flex items-center justify-between mt-3 px-3">
+            <p id="groveEmptyHint" class="text-xs text-theme-muted">Click any planted tree on the island to inspect session notes.</p>
+            <div class="flex items-center gap-4 font-mono text-sm font-extrabold">
+              <span class="flex items-center gap-1.5 text-emerald-200" title="Healthy Trees">
+                <i data-lucide="trees" class="w-4 h-4"></i>
+                <span id="groveHealthyCount">0</span>
+              </span>
+              <span class="flex items-center gap-1.5 text-rose-300" title="Withered Trees">
+                <i data-lucide="tree-deciduous" class="w-4 h-4 opacity-70"></i>
+                <span id="groveWitheredCount">0</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: STUDY RHYTHM, GOALS, WEEKDAY COMPARISON & SESSION LOG        -->
+    <!-- =================================================================== -->
+    <section id="tab-analytics" class="tab-section hidden space-y-6">
+
+      <!-- Study Goals Progress Card -->
+      <div class="glass-card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-theme-primary">Study Target Progress</h3>
+            <p class="text-xs text-theme-muted">Track your Daily, Weekly, and Monthly focus hour milestones</p>
+          </div>
+          <button id="toggleEditGoalsBtn" type="button" class="glass-pill px-3 py-1.5 rounded-xl text-xs font-bold">
+            Edit Targets
+          </button>
+        </div>
+
+        <!-- Collapsible Goal Editor -->
+        <div id="goalEditorPanel" class="hidden mb-4 p-4 rounded-2xl glass-pill grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Daily Goal (hrs)</label>
+            <input id="goalDailyInput" type="number" step="0.5" min="0.5" class="w-full px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Weekly Goal (hrs)</label>
+            <input id="goalWeeklyInput" type="number" step="1" min="1" class="w-full px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1">Monthly Goal (hrs)</label>
+            <input id="goalMonthlyInput" type="number" step="5" min="5" class="w-full px-3 py-1.5 rounded-xl bg-black/25 border border-white/20 text-xs" />
+          </div>
+          <div class="flex gap-2">
+            <button id="saveGoalsBtn" type="button" class="flex-1 py-2 rounded-xl bg-white text-emerald-950 font-extrabold text-xs">Save</button>
+            <button id="cancelGoalsBtn" type="button" class="px-3 py-2 rounded-xl glass-pill text-xs font-bold">Cancel</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl glass-pill space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span>Today's Goal</span>
+              <span id="dailyGoalProgressText" class="font-mono">0.0 / 4.0h</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden">
+              <div id="dailyGoalBar" class="h-full bg-white rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl glass-pill space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span>Weekly Goal</span>
+              <span id="weeklyGoalProgressText" class="font-mono">0.0 / 25.0h</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden">
+              <div id="weeklyGoalBar" class="h-full bg-sky-300 rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl glass-pill space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span>Monthly Goal</span>
+              <span id="monthlyGoalProgressText" class="font-mono">0.0 / 100.0h</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden">
+              <div id="monthlyGoalBar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Focus Trend (Hours by Subject) & Week-by-Week Subject Distribution -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Focus Trend Stacked Bar Chart -->
+        <div class="lg:col-span-8 glass-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-theme-primary">Focus Trend (Hours by Subject)</h3>
+              <p class="text-xs text-theme-muted">Step backward through historical days, weeks, months, or years</p>
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-xl glass-pill">
+              <button type="button" data-rhythm="day" class="rhythm-period-btn px-2.5 py-1 rounded-lg text-xs font-bold">Day</button>
+              <button type="button" data-rhythm="week" class="rhythm-period-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">Week</button>
+              <button type="button" data-rhythm="month" class="rhythm-period-btn px-2.5 py-1 rounded-lg text-xs font-bold">Month</button>
+              <button type="button" data-rhythm="year" class="rhythm-period-btn px-2.5 py-1 rounded-lg text-xs font-bold">Year</button>
+            </div>
+          </div>
+
+          <!-- Historical Period Navigator -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-1.5">
+              <button id="rhythmPrevBtn" type="button" class="p-1.5 rounded-lg glass-pill" title="Previous">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <label class="relative cursor-pointer px-3 py-1 rounded-lg glass-pill text-xs font-bold">
+                <span id="rhythmPeriodRangeLabel">This Week</span>
+                <input id="rhythmQuickJumpInput" type="date" class="absolute inset-0 opacity-0 cursor-pointer" />
+              </label>
+              <button id="rhythmNextBtn" type="button" class="p-1.5 rounded-lg glass-pill" title="Next">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button id="rhythmResetCurrentBtn" type="button" class="px-2.5 py-1 rounded-lg glass-pill text-[11px] font-bold">Current</button>
+            </div>
+            <button id="toggleActiveHoursOnlyBtn" type="button" class="hidden px-2.5 py-1 rounded-lg glass-pill text-[11px] font-bold">
+              Active Hours Only
+            </button>
+          </div>
+
+          <div class="relative h-64 w-full">
+            <canvas id="focusTrendCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Week-by-Week Subject Distribution -->
+        <div class="lg:col-span-4 glass-card p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-extrabold text-theme-primary">Subject Distribution</h3>
+              <span id="distWeekTotalBadge" class="px-2.5 py-1 rounded-lg glass-pill font-mono text-xs font-extrabold">0.0h</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-1 mb-4">
+              <button id="distPrevWeekBtn" type="button" class="p-1.5 rounded-lg glass-pill" title="Previous Week">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <label class="relative cursor-pointer px-2.5 py-1 rounded-lg glass-pill text-xs font-bold text-center flex-1">
+                <span id="distWeekRangeLabel">This Week</span>
+                <input id="distWeekJumpInput" type="date" class="absolute inset-0 opacity-0 cursor-pointer" />
+              </label>
+              <button id="distNextWeekBtn" type="button" class="p-1.5 rounded-lg glass-pill" title="Next Week">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button id="distResetWeekBtn" type="button" class="px-2 py-1 rounded-lg glass-pill text-[11px] font-bold">Now</button>
+            </div>
+
+            <div class="relative h-48 w-full">
+              <canvas id="subjectDoughnutCanvas"></canvas>
+              <div id="doughnutEmptyOverlay" class="absolute inset-0 flex items-center justify-center text-xs text-theme-muted pointer-events-none">
+                No hours this week
+              </div>
+            </div>
+          </div>
+
+          <div id="subjectDistributionLegend" class="mt-4 space-y-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Today's Weekday vs Past 2 Weeks & All-Time Same-Weekday Average Graph -->
+      <div class="glass-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 id="weekdayCompareTitle" class="text-base font-extrabold text-theme-primary flex items-center gap-2">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-200"></i>
+              <span>Same-Weekday Focus Comparison</span>
+            </h3>
+            <p id="weekdayCompareSubtitle" class="text-xs text-theme-muted">
+              Comparing selected day's focus hours with the past 2 weeks &amp; overall average for that weekday
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1">
+              <button id="weekdayPrevDayBtn" type="button" class="p-1.5 rounded-lg glass-pill" title="Previous Day">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <label class="relative cursor-pointer px-2.5 py-1 rounded-lg glass-pill text-xs font-bold">
+                <span id="weekdaySelectedDateLabel">Today</span>
+                <input id="weekdayJumpDateInput" type="date" class="absolute inset-0 opacity-0 cursor-pointer" />
+              </label>
+              <button id="weekdayNextDayBtn" type="button" class="p-1.5 rounded-lg glass-pill" title="Next Day">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button id="weekdayResetTodayBtn" type="button" class="px-2.5 py-1 rounded-lg glass-pill text-[11px] font-bold">Today</button>
+            </div>
+            <span id="twoWeekSummaryBadge" class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-mono font-bold text-theme-primary">
+              Selected vs Overall Avg: 0.0h
+            </span>
+          </div>
+        </div>
+
+        <!-- 4 Summary Stat Pills for Selected Weekday -->
+        <div id="todayVsTwoWeeksHighlight" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+
+        <!-- Bar Chart comparing Today, -1w, -2w & Overall Same-Weekday Average -->
+        <div class="relative h-60 sm:h-64 w-full">
+          <canvas id="weekdayComparisonCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Study Session Log Table -->
+      <div class="glass-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-theme-primary">Study Session Log</h3>
+            <p class="text-xs text-theme-muted">Every completed or withered session stored locally on your device</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="logSearchInput" type="text" placeholder="Search notes or subjects..."
+                   class="px-3 py-1.5 rounded-xl bg-black/25 border border-emerald-500/20 text-xs text-theme-primary" />
+            <select id="logSubjectFilter" class="px-3 py-1.5 rounded-xl bg-black/25 border border-emerald-500/20 text-xs text-theme-primary">
+              <option value="ALL">All Subjects</option>
+            </select>
+            <button id="exportCsvBtn" type="button" class="glass-pill px-3 py-1.5 rounded-xl text-xs font-bold">Export CSV</button>
+            <button id="seedSampleDataBtn" type="button" class="hidden glass-pill px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-400">Load Demo</button>
+            <button id="clearAllDataBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold">Clear All</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-emerald-500/15 text-[11px] font-bold uppercase tracking-wider text-theme-muted">
+                <th class="py-3 px-3">Date &amp; Time</th>
+                <th class="py-3 px-3">Subject</th>
+                <th class="py-3 px-3">Topic Note</th>
+                <th class="py-3 px-3">Duration</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="sessionLogTableBody" class="divide-y divide-emerald-500/10 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LOCKED PROMOTIONAL POSTER BANNER AT THE BOTTOM OF EVERY PAGE/TAB      -->
+  <!-- ===================================================================== -->
+  <footer id="sharedPromoFooter" class="max-w-3xl mx-auto px-4 sm:px-6 pb-10 pt-2">
+    <div class="glass-card p-3 sm:p-4 overflow-hidden">
+      <img id="promoPosterImg"
+           src="https://raw.githubusercontent.com/Uditha99/Focus-Forst/main/01.jpeg"
+           alt="G.C.E. (A/L) Examination Combined Maths 2029 Theory — Udin Vidanage"
+           onerror="handlePromoPosterError()"
+           class="w-full h-auto rounded-2xl object-contain block mx-auto shadow-xl" />
+
+      <!-- High-Resolution Vector Fallback Poster if network is offline -->
+      <div id="promoPosterSvgFallback" class="hidden rounded-2xl overflow-hidden bg-gradient-to-br from-[#08191e] via-[#0e2a2f] to-[#071318] border border-amber-400/30 p-5 sm:p-7 text-center text-white shadow-xl">
+        <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-200">G.C.E (A/L) EXAMINATION</p>
+        <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1 bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent">
+          COMBINED MATHS
+        </h3>
+        <div class="inline-flex items-center gap-2 mt-3 px-4 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40">
+          <span class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-sm">2029</span>
+          <span class="font-extrabold text-amber-200 text-sm tracking-wider">THEORY · GROUP CLASS</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base font-bold text-emerald-300">තර්කානුකූලව ඉගෙන ගන්න! · නව පන්ති ආරම්භය (සිංහල මාධ්‍ය)</p>
+        <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="text-left">
+            <div class="text-lg sm:text-xl font-extrabold text-white">උදින් විදානගේ</div>
+            <div class="text-[11px] text-slate-300">B.Sc In Mathematics and Physics · University of Kelaniya</div>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-rose-900/80 border border-rose-400/30 text-right">
+            <div class="text-[11px] text-amber-200 font-bold">ජයමග අධ්‍යාපන ආයතනය (දෙවන මහල)</div>
+            <div class="font-mono font-extrabold text-base text-white">📞 076 398 3939</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: MANAGE SUBJECTS, TREE DETAIL & CONFIRMATION DIALOG            -->
+  <!-- ===================================================================== -->
+
+  <!-- Manage Subjects Modal -->
+  <div id="manageSubjectsModal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-theme-primary">Manage Subjects &amp; Tree Species</h3>
+        <button id="closeManageSubjectsBtn" type="button" class="p-2 rounded-xl glass-pill">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="addSubjectForm" class="p-4 rounded-2xl glass-pill space-y-3 mb-5">
+        <div>
+          <label class="block text-xs font-bold text-theme-secondary mb-1">New Subject Name</label>
+          <input id="newSubjectNameInput" type="text" required placeholder="e.g., Biology, Organic Chemistry..."
+                 class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-emerald-500/25 text-sm text-theme-primary" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-theme-secondary mb-1.5">Choose Plant Species</label>
+          <input id="newSubjectSpeciesSelect" type="hidden" value="cypress" />
+          <div id="newSubjectSpeciesGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-theme-secondary mb-1">Accent Color</label>
+          <div class="flex items-center gap-2 flex-wrap pt-1">
+            <input id="newSubjectColorInput" type="hidden" value="#10b981" />
+            <button type="button" data-color="#10b981" class="color-swatch w-6 h-6 rounded-full bg-[#10b981] ring-2 ring-white scale-110"></button>
+            <button type="button" data-color="#38bdf8" class="color-swatch w-6 h-6 rounded-full bg-[#38bdf8] opacity-80"></button>
+            <button type="button" data-color="#a855f7" class="color-swatch w-6 h-6 rounded-full bg-[#a855f7] opacity-80"></button>
+            <button type="button" data-color="#f59e0b" class="color-swatch w-6 h-6 rounded-full bg-[#f59e0b] opacity-80"></button>
+            <button type="button" data-color="#f43f5e" class="color-swatch w-6 h-6 rounded-full bg-[#f43f5e] opacity-80"></button>
+            <button type="button" data-color="#14b8a6" class="color-swatch w-6 h-6 rounded-full bg-[#14b8a6] opacity-80"></button>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+          + Add Subject
+        </button>
+      </form>
+
+      <div class="mb-2 text-xs font-extrabold uppercase tracking-wider text-theme-secondary">Existing Subjects (Change Plant Anytime)</div>
+      <div id="manageSubjectsList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Tree Detail Modal -->
+  <div id="treeDetailModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-sm p-6 text-center">
+      <div id="treeDetailSvgBox" class="w-36 h-36 mx-auto mb-3 flex items-center justify-center"></div>
+      <span id="treeDetailStatusBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2">Healthy Tree</span>
+      <h4 id="treeDetailSubject" class="text-lg font-extrabold text-theme-primary">Combined Maths</h4>
+      <p id="treeDetailDuration" class="font-mono text-sm font-bold text-emerald-400 mt-1">45 minutes</p>
+      <p id="treeDetailDate" class="text-xs text-theme-muted mt-1">—</p>
+      <p id="treeDetailNote" class="mt-3 p-3 rounded-xl glass-pill text-xs text-theme-secondary italic">No note recorded</p>
+      <button id="closeTreeDetailBtn" type="button" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Replaces window.confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card w-full max-w-sm p-6">
+      <h4 id="confirmModalTitle" class="text-base font-extrabold text-theme-primary">Are you sure?</h4>
+      <p id="confirmModalMessage" class="text-xs text-theme-secondary mt-2 leading-relaxed">Confirm action.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="confirmModalCancelBtn" type="button" class="px-4 py-2 rounded-xl glass-pill text-xs font-bold">Cancel</button>
+        <button id="confirmModalProceedBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================= */
+    /* 1. CONSTANTS, SPECIES METADATA & APPLICATION STATE (ZERO DEMO DATA)       */
+    /* ========================================================================= */
+    const STORAGE_KEY = 'focus_forest_sanctuary_state_v3';
+    const ACTIVE_TIMER_KEY = 'focus_forest_active_session_v3';
+
+    const SPECIES_INFO = {
+      cypress: { name: 'Bald Cypress', shortName: 'Bald Cypress' },
+      ice: { name: 'Ice Crystal Bloom', shortName: 'Ice Crystal' },
+      flame: { name: 'Flame Bloom', shortName: 'Flame Bloom' },
+      aqua: { name: 'Aqua Pearl', shortName: 'Aqua Pearl' },
+      nightshade: { name: 'Nightshade Tree', shortName: 'Nightshade' },
+      sacred: { name: 'Sacred Light Tree', shortName: 'Sacred Light' }
+    };
+
+    const DEFAULT_SUBJECTS = [
+      { id: 'sub_maths', name: 'Combined Maths', color: '#38bdf8', species: 'ice' },
+      { id: 'sub_physics', name: 'Physics', color: '#f97316', species: 'cypress' },
+      { id: 'sub_chem', name: 'Chemistry', color: '#a855f7', species: 'nightshade' },
+      { id: 'sub_ict', name: 'ICT', color: '#facc15', species: 'sacred' }
+    ];
+
+    let appState = {
+      subjects: [...DEFAULT_SUBJECTS],
+      sessions: [],
+      goals: {
+        dailyHours: 4,
+        weeklyHours: 25,
+        monthlyHours: 100
+      },
+      prefs: {
+        theme: 'dark',
+        durationMinutes: 45,
+        selectedSubjectId: 'sub_maths',
+        chimeEnabled: true,
+        rhythmPeriod: 'week',
+        rhythmOffset: 0,
+        dayActiveOnly: false,
+        distWeekOffset: 0,
+        grovePeriod: 'month',
+        groveOffset: 0,
+        weekdayCompareOffset: 0
+      }
+    };
+
+    let timerState = {
+      isRunning: false,
+      isPaused: false,
+      totalSeconds: 45 * 60,
+      remainingSeconds: 45 * 60,
+      startTimeMs: null,
+      endTimeMs: null,
+      subjectId: 'sub_maths',
+      topicNote: '',
+      intervalId: null
+    };
+
+    let wakeLockSentinel = null;
+    let focusTrendChartInstance = null;
+    let subjectDoughnutInstance = null;
+    let weekdayComparisonChartInstance = null;
+    let pendingConfirmAction = null;
+
+    /* ========================================================================= */
+    /* 2. PERSISTENCE, THEME & UTILITY HELPERS                                   */
+    /* ========================================================================= */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-400 text-emerald-100',
+        warning: 'bg-amber-950/95 border-amber-400 text-amber-100',
+        info: 'bg-slate-900/95 border-white/30 text-white'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold backdrop-blur-md transition-all ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function showConfirmDialog({ title, message, confirmLabel = 'Confirm', onConfirm }) {
+      const modal = document.getElementById('confirmModal');
+      if (!modal) return;
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      document.getElementById('confirmModalProceedBtn').textContent = confirmLabel;
+      pendingConfirmAction = onConfirm;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideConfirmDialog() {
+      const modal = document.getElementById('confirmModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmAction = null;
+    }
+
+    function handlePromoPosterError() {
+      const img = document.getElementById('promoPosterImg');
+      const fallback = document.getElementById('promoPosterSvgFallback');
+      if (img) img.classList.add('hidden');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
+            appState.subjects = parsed.subjects;
+          }
+          if (Array.isArray(parsed.sessions)) {
+            appState.sessions = parsed.sessions;
+          }
+          if (parsed.goals) {
+            appState.goals = { ...appState.goals, ...parsed.goals };
+          }
+          if (parsed.prefs) {
+            appState.prefs = { ...appState.prefs, ...parsed.prefs };
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+
+      if (!appState.subjects.some(s => s.id === appState.prefs.selectedSubjectId)) {
+        appState.prefs.selectedSubjectId = appState.subjects[0]?.id || 'sub_maths';
+      }
+      timerState.subjectId = appState.prefs.selectedSubjectId;
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function saveActiveTimerSnapshot() {
+      try {
+        if (timerState.isRunning || timerState.isPaused) {
+          localStorage.setItem(ACTIVE_TIMER_KEY, JSON.stringify({
+            isRunning: timerState.isRunning,
+            isPaused: timerState.isPaused,
+            totalSeconds: timerState.totalSeconds,
+            remainingSeconds: timerState.remainingSeconds,
+            startTimeMs: timerState.startTimeMs,
+            endTimeMs: timerState.endTimeMs,
+            subjectId: timerState.subjectId,
+            topicNote: timerState.topicNote
+          }));
+        } else {
+          localStorage.removeItem(ACTIVE_TIMER_KEY);
+        }
+      } catch (e) {
+        console.warn('Active timer snapshot skipped:', e);
+      }
+    }
+
+    function applyThemeMode(theme) {
+      const isLight = theme === 'light';
+      appState.prefs.theme = isLight ? 'light' : 'dark';
+      document.documentElement.classList.toggle('light', isLight);
+      document.documentElement.classList.toggle('dark', !isLight);
+      const iconEl = document.getElementById('themeToggleIcon');
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function getSubjectMeta(subjectId) {
+      return appState.subjects.find(s => s.id === subjectId) || {
+        id: subjectId,
+        name: 'General Study',
+        color: '#10b981',
+        species: 'cypress'
+      };
+    }
+
+    function getPeriodBounds(period, offset = 0) {
+      const now = new Date();
+      if (period === 'day') {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        const start = d.getTime();
+        const end = start + 86400000;
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return {
+          start,
+          end,
+          label: offset === 0 ? `Today (${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})` : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }),
+          inputType: 'date',
+          jumpVal: `${yyyy}-${mm}-${dd}`
+        };
+      }
+      if (period === 'week') {
+        const dow = now.getDay();
+        const diffToMon = dow === 0 ? -6 : 1 - dow;
+        const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon + offset * 7);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        const start = mon.getTime();
+        const end = start + 7 * 86400000;
+        const yyyy = mon.getFullYear();
+        const mm = String(mon.getMonth() + 1).padStart(2, '0');
+        const dd = String(mon.getDate()).padStart(2, '0');
+        return {
+          start,
+          end,
+          label: offset === 0
+            ? `This Week (${mon.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${sun.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`
+            : `${mon.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${sun.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`,
+          inputType: 'date',
+          jumpVal: `${yyyy}-${mm}-${dd}`
+        };
+      }
+      if (period === 'month') {
+        const mDate = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        const nextM = new Date(mDate.getFullYear(), mDate.getMonth() + 1, 1);
+        const yyyy = mDate.getFullYear();
+        const mm = String(mDate.getMonth() + 1).padStart(2, '0');
+        return {
+          start: mDate.getTime(),
+          end: nextM.getTime(),
+          label: mDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+          inputType: 'month',
+          jumpVal: `${yyyy}-${mm}`
+        };
+      }
+      const yr = now.getFullYear() + offset;
+      return {
+        start: new Date(yr, 0, 1).getTime(),
+        end: new Date(yr + 1, 0, 1).getTime(),
+        label: String(yr),
+        inputType: 'number',
+        jumpVal: String(yr)
+      };
+    }
+
+    /* ========================================================================= */
+    /* 3. WEB AUDIO API SOUNDSCAPE                                               */
+    /* ========================================================================= */
+    const soundscape = {
+      ctx: null,
+      rainNode: null,
+      rainGain: null,
+      rainActive: false,
+      rainVol: 0.45,
+      windNode: null,
+      windGain: null,
+      windActive: false,
+      windVol: 0.40,
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      createNoiseBuffer() {
+        const bufferSize = 2 * this.ctx.sampleRate;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      },
+
+      toggleRain() {
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const badge = document.getElementById('rainStatusBadge');
+        if (this.rainActive) {
+          if (this.rainNode) {
+            try { this.rainNode.stop(); } catch (_) {}
+            this.rainNode.disconnect();
+          }
+          this.rainActive = false;
+          if (badge) badge.textContent = 'Off';
+          return;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.createNoiseBuffer();
+        src.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 950;
+        filter.Q.value = 0.7;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = this.rainVol * 0.25;
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+
+        this.rainNode = src;
+        this.rainGain = gain;
+        this.rainActive = true;
+        if (badge) badge.textContent = 'On';
+      },
+
+      setRainVolume(val) {
+        this.rainVol = val / 100;
+        if (this.rainGain) this.rainGain.gain.value = this.rainVol * 0.25;
+      },
+
+      toggleWind() {
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const badge = document.getElementById('windStatusBadge');
+        if (this.windActive) {
+          if (this.windNode) {
+            try { this.windNode.stop(); } catch (_) {}
+            this.windNode.disconnect();
+          }
+          this.windActive = false;
+          if (badge) badge.textContent = 'Off';
+          return;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.createNoiseBuffer();
+        src.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 360;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = this.windVol * 0.35;
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+
+        this.windNode = src;
+        this.windGain = gain;
+        this.windActive = true;
+        if (badge) badge.textContent = 'On';
+      },
+
+      setWindVolume(val) {
+        this.windVol = val / 100;
+        if (this.windGain) this.windGain.gain.value = this.windVol * 0.35;
+      },
+
+      playCompletionChime() {
+        if (!appState.prefs.chimeEnabled) return;
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const now = this.ctx.currentTime + i * 0.14;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.95);
+        });
+      }
+    };
+
+    /* ========================================================================= */
+    /* 4. BOTANICAL TREE SPECIES SVG RENDERER (6 SPECIES + 4 GROWTH STAGES)      */
+    /* ========================================================================= */
+    function renderTreeSpeciesSvg(species = 'cypress', stage = 4, isWithered = false) {
+      const baseSoil = `
+        <ellipse cx="120" cy="196" rx="68" ry="16" fill="#4a2c18" />
+        <ellipse cx="120" cy="191" rx="64" ry="13" fill="#5fd068" />
+      `;
+
+      if (isWithered) {
+        return `
+          <svg viewBox="0 0 240 220" class="w-full h-full">
+            ${baseSoil}
+            <path d="M120 190 L120 112 M120 150 L92 126 M120 135 L148 112 M120 120 L104 94"
+                  stroke="#6b4423" stroke-width="7" stroke-linecap="round" fill="none" />
+            <ellipse cx="88" cy="189" rx="7" ry="3" fill="#92400e" />
+            <ellipse cx="146" cy="192" rx="8" ry="3" fill="#78350f" />
+          </svg>
+        `;
+      }
+
+      if (stage <= 1) {
+        return `
+          <svg viewBox="0 0 240 220" class="w-full h-full">
+            ${baseSoil}
+            <ellipse cx="120" cy="186" rx="11" ry="7" fill="#92400e" />
+            <path d="M120 183 Q120 168 131 163" stroke="#34d399" stroke-width="4" stroke-linecap="round" fill="none" />
+          </svg>
+        `;
+      }
+
+      if (stage === 2) {
+        return `
+          <svg viewBox="0 0 240 220" class="w-full h-full">
+            ${baseSoil}
+            <g class="anim-tree-sway">
+              <path d="M120 188 L120 144" stroke="#15803d" stroke-width="5" stroke-linecap="round" />
+              <ellipse cx="106" cy="154" rx="14" ry="7" transform="rotate(-24 106 154)" fill="#4ade80" />
+              <ellipse cx="134" cy="150" rx="14" ry="7" transform="rotate(24 134 150)" fill="#22c55e" />
+              <circle cx="120" cy="138" r="10" fill="#86efac" />
+            </g>
+          </svg>
+        `;
+      }
+
+      const scale = stage === 3 ? 0.78 : 1;
+      const groupTransform = stage === 3 ? 'transform="translate(26, 42) scale(0.78)"' : '';
+
+      const speciesArtwork = {
+        cypress: `
+          <g class="anim-tree-sway">
+            <path d="M120 190 L120 120" stroke="#7c3f1d" stroke-width="10" stroke-linecap="round" />
+            <polygon points="120,44 74,112 166,112" fill="#ea580c" />
+            <polygon points="120,68 66,138 174,138" fill="#f97316" />
+            <polygon points="120,94 60,164 180,164" fill="#fb923c" />
+            <circle cx="120" cy="54" r="6" fill="#fed7aa" class="anim-crystal" />
+          </g>
+        `,
+        ice: `
+          <g class="anim-tree-sway">
+            <polygon points="120,188 94,162 120,142 146,162" fill="#38bdf8" />
+            <path d="M120 176 L92 126 M120 176 L148 124 M120 176 L120 96" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" />
+            <circle cx="92" cy="118" r="18" fill="#bae6fd" opacity="0.92" />
+            <circle cx="148" cy="116" r="18" fill="#7dd3fc" opacity="0.92" />
+            <circle cx="120" cy="88" r="22" fill="#e0f2fe" />
+            <circle cx="80" cy="86" r="3" fill="#ffffff" class="anim-firefly" />
+            <circle cx="162" cy="82" r="3.5" fill="#ffffff" class="anim-firefly" />
+          </g>
+        `,
+        flame: `
+          <g class="anim-palm-sway">
+            <path d="M120 188 Q102 150 86 122 Q108 136 120 188 Z" fill="#ea580c" />
+            <path d="M120 188 Q138 150 154 122 Q132 136 120 188 Z" fill="#f97316" />
+            <path d="M120 188 Q108 132 120 82 Q132 132 120 188 Z" fill="#facc15" />
+            <path d="M120 120 Q114 96 120 74 Q126 96 120 120 Z" fill="#38bdf8" class="anim-crystal" />
+          </g>
+        `,
+        aqua: `
+          <g class="anim-tree-sway">
+            <path d="M120 190 Q116 152 120 124" stroke="#0369a1" stroke-width="11" stroke-linecap="round" />
+            <ellipse cx="86" cy="126" rx="28" ry="15" transform="rotate(-18 86 126)" fill="#0284c7" />
+            <ellipse cx="154" cy="126" rx="28" ry="15" transform="rotate(18 154 126)" fill="#0ea5e9" />
+            <ellipse cx="120" cy="100" rx="34" ry="20" fill="#38bdf8" />
+            <circle cx="96" cy="104" r="9" fill="#e0f2fe" class="anim-crystal" />
+            <circle cx="144" cy="104" r="9" fill="#e0f2fe" class="anim-crystal" />
+          </g>
+        `,
+        nightshade: `
+          <g class="anim-tree-sway">
+            <path d="M120 190 L120 122 M120 146 L94 126 M120 142 L146 122" stroke="#334155" stroke-width="10" stroke-linecap="round" />
+            <circle cx="88" cy="116" r="24" fill="#6b21a8" />
+            <circle cx="152" cy="116" r="24" fill="#7e22ce" />
+            <circle cx="120" cy="88" r="30" fill="#9333ea" />
+            <circle cx="104" cy="96" r="7" fill="#f0abfc" />
+            <circle cx="136" cy="94" r="7" fill="#f0abfc" />
+            <circle cx="120" cy="76" r="8" fill="#fae8ff" />
+            <circle cx="94" cy="144" r="3" fill="#e879f9" class="anim-petal-1" />
+          </g>
+        `,
+        sacred: `
+          <g class="anim-tree-sway">
+            <circle cx="120" cy="104" r="56" fill="rgba(253, 224, 71, 0.22)" class="anim-crystal" />
+            <path d="M120 190 L120 120" stroke="#ca8a04" stroke-width="10" stroke-linecap="round" />
+            <circle cx="88" cy="114" r="24" fill="#eab308" />
+            <circle cx="152" cy="114" r="24" fill="#facc15" />
+            <circle cx="120" cy="86" r="30" fill="#fef08a" />
+            <circle cx="120" cy="84" r="12" fill="#ffffff" class="anim-firefly" />
+          </g>
+        `
+      };
+
+      return `
+        <svg viewBox="0 0 240 220" class="w-full h-full">
+          ${baseSoil}
+          <g ${groupTransform}>
+            ${speciesArtwork[species] || speciesArtwork.cypress}
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ========================================================================= */
+    /* 5. SUBJECT SELECTOR & SUBJECT MANAGEMENT MODAL                            */
+    /* ========================================================================= */
+    function renderNewSubjectSpeciesGallery() {
+      const grid = document.getElementById('newSubjectSpeciesGrid');
+      const hiddenInput = document.getElementById('newSubjectSpeciesSelect');
+      if (!grid || !hiddenInput) return;
+
+      const selectedKey = hiddenInput.value || 'cypress';
+      grid.innerHTML = Object.entries(SPECIES_INFO).map(([key, info]) => {
+        const active = key === selectedKey;
+        return `
+          <button type="button" data-pick-species="${key}"
+                  class="species-gallery-btn p-2 rounded-2xl flex flex-col items-center text-center transition border ${
+                    active ? 'bg-emerald-500/25 border-white shadow-md scale-[1.02]' : 'glass-pill border-transparent opacity-80 hover:opacity-100'
+                  }">
+            <div class="w-12 h-12 pointer-events-none">${renderTreeSpeciesSvg(key, 4, false)}</div>
+            <span class="text-[10px] font-extrabold text-theme-primary leading-tight mt-1">${escapeHtml(info.name)}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.species-gallery-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          hiddenInput.value = btn.dataset.pickSpecies;
+          renderNewSubjectSpeciesGallery();
+        });
+      });
+    }
+
+    function renderSubjectCardsAndFilters() {
+      const grid = document.getElementById('subjectSelectorGrid');
+      const groveFilter = document.getElementById('groveSubjectFilter');
+      const logFilter = document.getElementById('logSubjectFilter');
+
+      if (grid) {
+        grid.innerHTML = appState.subjects.map(sub => {
+          const active = sub.id === appState.prefs.selectedSubjectId;
+          const spName = SPECIES_INFO[sub.species]?.name || 'Bald Cypress';
+          return `
+            <button type="button" data-select-sub="${sub.id}"
+                    class="subject-card-btn p-2.5 rounded-2xl text-left transition flex items-center gap-2.5 border ${
+                      active ? 'bg-white/25 border-white shadow-md' : 'glass-pill border-transparent opacity-85 hover:opacity-100'
+                    }">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-black/20 p-0.5 flex items-center justify-center">
+                ${renderTreeSpeciesSvg(sub.species, 4, false)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sub.color}"></span>
+                  <div class="text-xs font-extrabold text-theme-primary truncate">${escapeHtml(sub.name)}</div>
+                </div>
+                <div class="text-[10px] text-theme-muted truncate mt-0.5">${escapeHtml(spName)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.subject-card-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (timerState.isRunning) {
+              showToast('Pause or finish the current tree before switching subjects.', 'warning');
+              return;
+            }
+            appState.prefs.selectedSubjectId = btn.dataset.selectSub;
+            timerState.subjectId = btn.dataset.selectSub;
+            savePersistedState();
+            renderSubjectCardsAndFilters();
+            updateTimerVisuals();
+          });
+        });
+      }
+
+      const optionsHtml = `<option value="ALL">All Subjects</option>` +
+        appState.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+
+      if (groveFilter) {
+        const prev = groveFilter.value;
+        groveFilter.innerHTML = optionsHtml;
+        if ([...groveFilter.options].some(o => o.value === prev)) groveFilter.value = prev;
+      }
+      if (logFilter) {
+        const prev = logFilter.value;
+        logFilter.innerHTML = optionsHtml;
+        if ([...logFilter.options].some(o => o.value === prev)) logFilter.value = prev;
+      }
+    }
+
+    function renderManageSubjectsRows() {
+      renderNewSubjectSpeciesGallery();
+      const list = document.getElementById('manageSubjectsList');
+      if (!list) return;
+      list.innerHTML = appState.subjects.map(sub => {
+        const speciesOptions = Object.entries(SPECIES_INFO).map(([k, info]) =>
+          `<option value="${k}" ${sub.species === k ? 'selected' : ''}>${escapeHtml(info.name)}</option>`
+        ).join('');
+
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl glass-pill">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-11 h-11 shrink-0 rounded-xl bg-black/20 p-0.5">
+                ${renderTreeSpeciesSvg(sub.species, 4, false)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sub.color}"></span>
+                  <div class="text-xs font-extrabold text-theme-primary truncate">${escapeHtml(sub.name)}</div>
+                </div>
+                <select data-change-species="${sub.id}" class="change-sub-species-select mt-1 w-full px-2 py-1 rounded-lg bg-black/30 border border-white/20 text-[11px] font-bold text-theme-primary">
+                  ${speciesOptions}
+                </select>
+              </div>
+            </div>
+            ${appState.subjects.length > 1 ? `
+              <button type="button" data-del-sub="${sub.id}" class="del-subject-btn p-1.5 rounded-xl text-rose-400 hover:bg-rose-500/20 shrink-0" title="Delete Subject">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.change-sub-species-select').forEach(sel => {
+        sel.addEventListener('change', e => {
+          const id = sel.dataset.changeSpecies;
+          const targetSub = appState.subjects.find(s => s.id === id);
+          if (targetSub) {
+            targetSub.species = e.target.value;
+            savePersistedState();
+            renderManageSubjectsRows();
+            refreshAllUI();
+            showToast(`${targetSub.name} plant changed to ${SPECIES_INFO[targetSub.species]?.name}!`, 'success');
+          }
+        });
+      });
+
+      list.querySelectorAll('.del-subject-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delSub;
+          appState.subjects = appState.subjects.filter(s => s.id !== id);
+          if (appState.prefs.selectedSubjectId === id) {
+            appState.prefs.selectedSubjectId = appState.subjects[0].id;
+            timerState.subjectId = appState.prefs.selectedSubjectId;
+          }
+          savePersistedState();
+          renderManageSubjectsRows();
+          refreshAllUI();
+          showToast('Subject removed.', 'info');
+        });
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ========================================================================= */
+    /* 6. WALL-CLOCK TIMER ENGINE & SCREEN-OFF RESILIENCE                        */
+    /* ========================================================================= */
+    async function requestWakeLockSafe() {
+      try {
+        if ('wakeLock' in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+          });
+        }
+      } catch (_) {}
+    }
+
+    function releaseWakeLockSafe() {
+      try {
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (_) {}
+    }
+
+    function selectDurationMinutes(mins) {
+      if (timerState.isRunning || timerState.isPaused) return;
+      const clamped = Math.max(1, Math.min(180, Number(mins) || 45));
+      appState.prefs.durationMinutes = clamped;
+      timerState.totalSeconds = clamped * 60;
+      timerState.remainingSeconds = clamped * 60;
+      savePersistedState();
+
+      document.getElementById('sliderDurationLabel').textContent = `${clamped} min`;
+      document.getElementById('customDurationSlider').value = clamped;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = Number(btn.dataset.mins) === clamped;
+        btn.classList.toggle('active-preset', active);
+        btn.classList.toggle('bg-emerald-500', active);
+        btn.classList.toggle('text-slate-950', active);
+        btn.classList.toggle('font-extrabold', active);
+      });
+
+      updateTimerVisuals();
+    }
+
+    function adjustTimerByMinutes(deltaMins) {
+      const deltaSec = deltaMins * 60;
+      if (!timerState.isRunning && !timerState.isPaused) {
+        selectDurationMinutes((appState.prefs.durationMinutes || 45) + deltaMins);
+        return;
+      }
+      const nextRemaining = Math.max(60, timerState.remainingSeconds + deltaSec);
+      const diff = nextRemaining - timerState.remainingSeconds;
+      timerState.remainingSeconds = nextRemaining;
+      timerState.totalSeconds = Math.max(60, timerState.totalSeconds + diff);
+      if (timerState.isRunning && timerState.endTimeMs) {
+        timerState.endTimeMs += diff * 1000;
+      }
+      saveActiveTimerSnapshot();
+      updateTimerVisuals();
+    }
+
+    function updateTimerVisuals() {
+      const mins = Math.floor(Math.max(0, timerState.remainingSeconds) / 60);
+      const secs = Math.floor(Math.max(0, timerState.remainingSeconds) % 60);
+      const timeText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const countdownEl = document.getElementById('timerCountdownDisplay');
+      if (countdownEl) countdownEl.textContent = timeText;
+
+      const meta = getSubjectMeta(timerState.subjectId);
+      const subLabel = document.getElementById('activeStageSubjectLabel');
+      const spBadge = document.getElementById('treeSpeciesBadge');
+      if (subLabel) subLabel.textContent = meta.name;
+      if (spBadge) spBadge.textContent = SPECIES_INFO[meta.species]?.name || 'Bald Cypress';
+
+      const elapsed = Math.max(0, timerState.totalSeconds - timerState.remainingSeconds);
+      const pct = timerState.totalSeconds > 0 ? Math.min(100, Math.round((elapsed / timerState.totalSeconds) * 100)) : 0;
+
+      const pctBadge = document.getElementById('treeProgressPctBadge');
+      if (pctBadge) pctBadge.textContent = `${pct}%`;
+
+      const circle = document.getElementById('timerProgressCircle');
+      if (circle) {
+        const circumference = 716.28;
+        circle.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+      }
+
+      let stage = 1;
+      let stageName = 'Stage 1 · Dormant Seed';
+      if (pct >= 75) {
+        stage = 4;
+        stageName = 'Stage 4 · Lush Full Tree';
+      } else if (pct >= 40) {
+        stage = 3;
+        stageName = 'Stage 3 · Young Sapling';
+      } else if (pct >= 12 || timerState.isRunning) {
+        stage = 2;
+        stageName = 'Stage 2 · Tender Sprout';
+      }
+
+      const stageBadge = document.getElementById('treeStageBadge');
+      if (stageBadge) stageBadge.textContent = stageName;
+
+      const svgContainer = document.getElementById('treeSvgStageContainer');
+      if (svgContainer) {
+        svgContainer.innerHTML = renderTreeSpeciesSvg(meta.species, stage, false);
+      }
+
+      document.body.classList.toggle('zen-focus-active', timerState.isRunning);
+
+      const startLabel = document.getElementById('timerStartPauseLabel');
+      const zenPauseBtn = document.getElementById('zenPauseResumeBtn');
+      const earlyBtn = document.getElementById('timerPlantEarlyBtn');
+      const giveUpBtn = document.getElementById('timerGiveUpBtn');
+
+      if (timerState.isRunning) {
+        if (startLabel) startLabel.textContent = 'Pause';
+        if (zenPauseBtn) zenPauseBtn.textContent = 'Pause';
+        if (earlyBtn) earlyBtn.classList.remove('hidden');
+        if (giveUpBtn) giveUpBtn.classList.remove('hidden');
+      } else if (timerState.isPaused) {
+        if (startLabel) startLabel.textContent = 'Resume Planting';
+        if (zenPauseBtn) zenPauseBtn.textContent = 'Resume';
+        if (earlyBtn) earlyBtn.classList.remove('hidden');
+        if (giveUpBtn) giveUpBtn.classList.remove('hidden');
+      } else {
+        if (startLabel) startLabel.textContent = 'Start Planting';
+        if (earlyBtn) earlyBtn.classList.add('hidden');
+        if (giveUpBtn) giveUpBtn.classList.add('hidden');
+      }
+    }
+
+    function completeAndSaveSession(completedTimestampMs = Date.now(), customMinutes = null) {
+      clearInterval(timerState.intervalId);
+      timerState.intervalId = null;
+      releaseWakeLockSafe();
+
+      const durationMinutes = customMinutes !== null
+        ? Math.max(1, Math.round(customMinutes))
+        : Math.max(1, Math.round(timerState.totalSeconds / 60));
+
+      const meta = getSubjectMeta(timerState.subjectId);
+      const note = (timerState.topicNote || document.getElementById('sessionTopicInput')?.value || '').trim();
+
+      appState.sessions.unshift({
+        id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: completedTimestampMs,
+        subjectId: timerState.subjectId,
+        durationMinutes,
+        status: 'completed',
+        topicNote: note
+      });
+
+      timerState.isRunning = false;
+      timerState.isPaused = false;
+      timerState.startTimeMs = null;
+      timerState.endTimeMs = null;
+      timerState.remainingSeconds = (appState.prefs.durationMinutes || 45) * 60;
+      timerState.totalSeconds = timerState.remainingSeconds;
+      if (document.getElementById('sessionTopicInput')) {
+        document.getElementById('sessionTopicInput').value = '';
+      }
+
+      saveActiveTimerSnapshot();
+      savePersistedState();
+      soundscape.playCompletionChime();
+      refreshAllUI();
+      showToast(`Planted a ${SPECIES_INFO[meta.species]?.shortName || 'tree'} for ${meta.name} (${durationMinutes}m)!`, 'success');
+    }
+
+    function tickTimerLoop() {
+      if (!timerState.isRunning || !timerState.endTimeMs) return;
+      const now = Date.now();
+      const remSec = Math.ceil((timerState.endTimeMs - now) / 1000);
+      if (remSec <= 0) {
+        completeAndSaveSession(timerState.endTimeMs);
+        return;
+      }
+      timerState.remainingSeconds = remSec;
+      updateTimerVisuals();
+    }
+
+    function startOrPauseTimer() {
+      if (timerState.isRunning) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+        timerState.isRunning = false;
+        timerState.isPaused = true;
+        timerState.endTimeMs = null;
+        releaseWakeLockSafe();
+        saveActiveTimerSnapshot();
+        updateTimerVisuals();
+        return;
+      }
+
+      if (!timerState.isPaused) {
+        timerState.subjectId = appState.prefs.selectedSubjectId;
+        timerState.topicNote = (document.getElementById('sessionTopicInput')?.value || '').trim();
+        timerState.totalSeconds = (appState.prefs.durationMinutes || 45) * 60;
+        timerState.remainingSeconds = timerState.totalSeconds;
+      }
+
+      const now = Date.now();
+      timerState.startTimeMs = now;
+      timerState.endTimeMs = now + timerState.remainingSeconds * 1000;
+      timerState.isRunning = true;
+      timerState.isPaused = false;
+
+      saveActiveTimerSnapshot();
+      requestWakeLockSafe();
+      updateTimerVisuals();
+
+      clearInterval(timerState.intervalId);
+      timerState.intervalId = setInterval(tickTimerLoop, 500);
+    }
+
+    function plantSessionEarly() {
+      const elapsedSec = Math.max(0, timerState.totalSeconds - timerState.remainingSeconds);
+      if (elapsedSec < 60) {
+        showToast('Focus for at least 1 minute before harvesting early.', 'warning');
+        return;
+      }
+      completeAndSaveSession(Date.now(), elapsedSec / 60);
+    }
+
+    function giveUpOrResetSession() {
+      clearInterval(timerState.intervalId);
+      timerState.intervalId = null;
+      releaseWakeLockSafe();
+
+      const elapsedMins = Math.max(1, Math.round((timerState.totalSeconds - timerState.remainingSeconds) / 60));
+      appState.sessions.unshift({
+        id: `sess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: Date.now(),
+        subjectId: timerState.subjectId,
+        durationMinutes: elapsedMins,
+        status: 'abandoned',
+        topicNote: (timerState.topicNote || '').trim()
+      });
+
+      timerState.isRunning = false;
+      timerState.isPaused = false;
+      timerState.startTimeMs = null;
+      timerState.endTimeMs = null;
+      timerState.remainingSeconds = (appState.prefs.durationMinutes || 45) * 60;
+      timerState.totalSeconds = timerState.remainingSeconds;
+
+      saveActiveTimerSnapshot();
+      savePersistedState();
+      refreshAllUI();
+      showToast('Session abandoned. A withered sapling was added to your grove.', 'warning');
+    }
+
+    function reconcileTimerClock() {
+      try {
+        const raw = localStorage.getItem(ACTIVE_TIMER_KEY);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (!snap) return;
+
+        timerState.totalSeconds = snap.totalSeconds || 2700;
+        timerState.subjectId = snap.subjectId || appState.prefs.selectedSubjectId;
+        timerState.topicNote = snap.topicNote || '';
+
+        if (snap.isRunning && snap.endTimeMs) {
+          const now = Date.now();
+          if (now >= snap.endTimeMs) {
+            completeAndSaveSession(snap.endTimeMs);
+          } else {
+            timerState.isRunning = true;
+            timerState.isPaused = false;
+            timerState.startTimeMs = snap.startTimeMs;
+            timerState.endTimeMs = snap.endTimeMs;
+            timerState.remainingSeconds = Math.ceil((snap.endTimeMs - now) / 1000);
+            updateTimerVisuals();
+            clearInterval(timerState.intervalId);
+            timerState.intervalId = setInterval(tickTimerLoop, 500);
+          }
+        } else if (snap.isPaused) {
+          timerState.isRunning = false;
+          timerState.isPaused = true;
+          timerState.remainingSeconds = snap.remainingSeconds || timerState.totalSeconds;
+          updateTimerVisuals();
+        }
+      } catch (e) {
+        console.warn('Reconcile skipped:', e);
+      }
+    }
+
+    /* ========================================================================= */
+    /* 7. 3D ISOMETRIC FOREST SANCTUARY GROVE                                    */
+    /* ========================================================================= */
+    function renderIsometricTreeNode(session, cx, cy) {
+      const meta = getSubjectMeta(session.subjectId);
+      const isWithered = session.status === 'abandoned';
+      const colorMap = {
+        cypress: '#f97316',
+        ice: '#38bdf8',
+        flame: '#facc15',
+        aqua: '#0ea5e9',
+        nightshade: '#a855f7',
+        sacred: '#fde047'
+      };
+      const crownColor = isWithered ? '#78350f' : (colorMap[meta.species] || meta.color || '#22c55e');
+
+      return `
+        <g class="iso-tree-node cursor-pointer" data-session-id="${session.id}" transform="translate(${cx}, ${cy})">
+          <ellipse cx="0" cy="4" rx="11" ry="5.5" fill="rgba(0,0,0,0.25)" />
+          ${isWithered ? `
+            <path d="M0 3 L0 -20 M0 -10 L-8 -17 M0 -13 L8 -20" stroke="#5c3317" stroke-width="3" stroke-linecap="round" fill="none" />
+          ` : `
+            <rect x="-2.2" y="-12" width="4.4" height="14" rx="2" fill="#6b3e26" />
+            <polygon points="0,-34 -14,-14 14,-14" fill="${crownColor}" />
+            <polygon points="0,-44 -11,-24 11,-24" fill="${crownColor}" opacity="0.92" />
+            <circle cx="0" cy="-45" r="2.2" fill="#ffffff" />
+          `}
+        </g>
+      `;
+    }
+
+    function openTreeDetailModal(session) {
+      const modal = document.getElementById('treeDetailModal');
+      if (!modal || !session) return;
+      const meta = getSubjectMeta(session.subjectId);
+      const isWithered = session.status === 'abandoned';
+
+      document.getElementById('treeDetailSvgBox').innerHTML = renderTreeSpeciesSvg(meta.species, 4, isWithered);
+      const badge = document.getElementById('treeDetailStatusBadge');
+      badge.textContent = isWithered ? 'Withered Sapling' : `Healthy · ${SPECIES_INFO[meta.species]?.shortName || 'Tree'}`;
+      badge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${
+        isWithered ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-300'
+      }`;
+
+      document.getElementById('treeDetailSubject').textContent = meta.name;
+      document.getElementById('treeDetailDuration').textContent = `${session.durationMinutes} minutes`;
+      document.getElementById('treeDetailDate').textContent = new Date(session.timestamp).toLocaleString('en-US', {
+        weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
+      });
+      document.getElementById('treeDetailNote').textContent = session.topicNote || 'No study note recorded for this session.';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderForestGroveGrid() {
+      const container = document.getElementById('isometricForestIslandContainer');
+      if (!container) return;
+
+      const period = appState.prefs.grovePeriod || 'month';
+      const offset = appState.prefs.groveOffset || 0;
+      const bounds = getPeriodBounds(period, offset);
+
+      document.querySelectorAll('.grove-period-btn').forEach(btn => {
+        const active = btn.dataset.grovePeriod === period;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-emerald-950', active);
+      });
+
+      const rangeLbl = document.getElementById('grovePeriodRangeLabel');
+      const jumpInput = document.getElementById('groveQuickJumpInput');
+      if (rangeLbl) rangeLbl.textContent = bounds.label;
+      if (jumpInput) {
+        jumpInput.type = bounds.inputType;
+        jumpInput.value = bounds.jumpVal;
+      }
+
+      const subFilter = document.getElementById('groveSubjectFilter')?.value || 'ALL';
+      const statusFilter = document.getElementById('groveStatusFilter')?.value || 'ALL';
+
+      const filtered = appState.sessions.filter(s => {
+        if (s.timestamp < bounds.start || s.timestamp >= bounds.end) return false;
+        if (subFilter !== 'ALL' && s.subjectId !== subFilter) return false;
+        if (statusFilter === 'healthy' && s.status === 'abandoned') return false;
+        if (statusFilter === 'withered' && s.status !== 'abandoned') return false;
+        return true;
+      });
+
+      const healthyCount = filtered.filter(s => s.status !== 'abandoned').length;
+      const witheredCount = filtered.filter(s => s.status === 'abandoned').length;
+      document.getElementById('groveHealthyCount').textContent = healthyCount;
+      document.getElementById('groveWitheredCount').textContent = witheredCount;
+
+      const gridSize = 6;
+      const tileW = 46;
+      const tileH = 24;
+      const originX = 280;
+      const originY = 120;
+
+      let tilesSvg = '';
+      const slots = [];
+
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          const cx = originX + (c - r) * (tileW / 2);
+          const cy = originY + (c + r) * (tileH / 2);
+          const shade = (r + c) % 2 === 0 ? '#8ce051' : '#7ed344';
+          tilesSvg += `
+            <polygon points="${cx},${cy - tileH / 2} ${cx + tileW / 2},${cy} ${cx},${cy + tileH / 2} ${cx - tileW / 2},${cy}"
+                     fill="${shade}" stroke="#68b834" stroke-width="0.8" />
+          `;
+          slots.push({ r, c, cx, cy, depth: r + c });
+        }
+      }
+
+      // Isometric 3D Soil Base under front-left and front-right edges
+      const leftCornerX = originX - gridSize * (tileW / 2);
+      const leftCornerY = originY + gridSize * (tileH / 2) - tileH / 2;
+      const bottomCornerX = originX;
+      const bottomCornerY = originY + gridSize * tileH - tileH / 2;
+      const rightCornerX = originX + gridSize * (tileW / 2);
+      const rightCornerY = leftCornerY;
+
+      const soilBaseSvg = `
+        <polygon points="${leftCornerX},${leftCornerY} ${bottomCornerX},${bottomCornerY} ${bottomCornerX},${bottomCornerY + 26} ${leftCornerX},${leftCornerY + 26}" fill="#6e472b" />
+        <polygon points="${bottomCornerX},${bottomCornerY} ${rightCornerX},${rightCornerY} ${rightCornerX},${rightCornerY + 26} ${bottomCornerX},${bottomCornerY + 26}" fill="#53341e" />
+      `;
+
+      const sortedSlots = [...slots].sort((a, b) => a.depth - b.depth);
+      const visibleSessions = filtered.slice(0, 36);
+      let treesSvg = '';
+
+      visibleSessions.forEach((sess, idx) => {
+        const slot = sortedSlots[idx];
+        if (slot) {
+          treesSvg += renderIsometricTreeNode(sess, slot.cx, slot.cy);
+        }
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 45 560 285" class="w-full max-w-xl h-auto drop-shadow-2xl select-none">
+          <circle cx="110" cy="80" r="4" fill="rgba(255,255,255,0.65)" class="anim-firefly" />
+          <circle cx="455" cy="72" r="5" fill="rgba(255,255,255,0.75)" class="anim-firefly" />
+          <circle cx="490" cy="95" r="3.5" fill="rgba(255,255,255,0.55)" class="anim-firefly" />
+          ${soilBaseSvg}
+          ${tilesSvg}
+          ${treesSvg}
+        </svg>
+      `;
+
+      container.querySelectorAll('.iso-tree-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const found = appState.sessions.find(s => s.id === node.dataset.sessionId);
+          if (found) openTreeDetailModal(found);
+        });
+      });
+    }
+
+    /* ========================================================================= */
+    /* 8. GOALS, SAME-WEEKDAY GRAPH COMPARISON & SESSION LOG                     */
+    /* ========================================================================= */
+    function renderTwoWeekComparisonSection() {
+      const highlightBox = document.getElementById('todayVsTwoWeeksHighlight');
+      const canvas = document.getElementById('weekdayComparisonCanvas');
+      const badge = document.getElementById('twoWeekSummaryBadge');
+      const titleEl = document.getElementById('weekdayCompareTitle');
+      const subtitleEl = document.getElementById('weekdayCompareSubtitle');
+      const dateLblEl = document.getElementById('weekdaySelectedDateLabel');
+      const jumpInputEl = document.getElementById('weekdayJumpDateInput');
+      if (!highlightBox || !canvas) return;
+
+      const completed = appState.sessions.filter(s => s.status !== 'abandoned');
+      const now = new Date();
+      const dayOffset = appState.prefs.weekdayCompareOffset || 0;
+      const targetDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset);
+      const targetDow = targetDate.getDay();
+
+      const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const targetDayName = dayNames[targetDow];
+      const formattedShortDate = targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const primaryShortLabel = dayOffset === 0 ? `Today (${targetDayName})` : `${targetDayName} (${targetDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`;
+
+      if (dateLblEl) {
+        dateLblEl.textContent = dayOffset === 0 ? `Today · ${targetDayName}` : `${targetDayName}, ${formattedShortDate}`;
+      }
+      if (jumpInputEl) {
+        const yyyy = targetDate.getFullYear();
+        const mm = String(targetDate.getMonth() + 1).padStart(2, '0');
+        const dd = String(targetDate.getDate()).padStart(2, '0');
+        jumpInputEl.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      if (titleEl) {
+        titleEl.innerHTML = `<i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-200"></i><span>${targetDayName} Focus Comparison</span>`;
+      }
+      if (subtitleEl) {
+        subtitleEl.textContent = `${primaryShortLabel} vs Previous ${targetDayName} (-1w), 2 Weeks Prior (-2w), & Overall ${targetDayName} Average`;
+      }
+
+      const getHoursForOffsetWeeks = weekOffset => {
+        const start = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate() + weekOffset * 7).getTime();
+        const end = start + 86400000;
+        const mins = completed
+          .filter(s => s.timestamp >= start && s.timestamp < end)
+          .reduce((sum, s) => sum + s.durationMinutes, 0);
+        return mins / 60;
+      };
+
+      const selectedDayHrs = getHoursForOffsetWeeks(0);
+      const prevWeekSameDayHrs = getHoursForOffsetWeeks(-1);
+      const twoWeeksPriorSameDayHrs = getHoursForOffsetWeeks(-2);
+
+      // Compute overall average across all weeks containing sessions on this same weekday (plus selected date)
+      const sameWeekdayTotalsByDate = new Map();
+      const targetKey = `${targetDate.getFullYear()}-${targetDate.getMonth()}-${targetDate.getDate()}`;
+      sameWeekdayTotalsByDate.set(targetKey, selectedDayHrs);
+
+      completed.forEach(s => {
+        const d = new Date(s.timestamp);
+        if (d.getDay() === targetDow) {
+          const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+          sameWeekdayTotalsByDate.set(key, (sameWeekdayTotalsByDate.get(key) || 0) + s.durationMinutes / 60);
+        }
+      });
+
+      const allSameWeekdayValues = Array.from(sameWeekdayTotalsByDate.values());
+      const overallSameWeekdayAvg = allSameWeekdayValues.length > 0
+        ? allSameWeekdayValues.reduce((sum, v) => sum + v, 0) / allSameWeekdayValues.length
+        : 0;
+
+      const diffVsOverallAvg = selectedDayHrs - overallSameWeekdayAvg;
+
+      if (badge) {
+        const sign = diffVsOverallAvg >= 0 ? '+' : '';
+        badge.textContent = `Vs All ${targetDayName}s Avg: ${sign}${diffVsOverallAvg.toFixed(1)}h`;
+      }
+
+      highlightBox.innerHTML = `
+        <div class="p-3.5 rounded-2xl glass-pill border border-white/30">
+          <div class="text-[11px] font-bold text-theme-muted">${primaryShortLabel}</div>
+          <div class="text-xl sm:text-2xl font-extrabold font-mono text-theme-primary mt-1">${selectedDayHrs.toFixed(1)}h</div>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-pill">
+          <div class="text-[11px] font-bold text-theme-muted">Prev ${targetDayName} (-1w)</div>
+          <div class="text-xl sm:text-2xl font-extrabold font-mono text-theme-secondary mt-1">${prevWeekSameDayHrs.toFixed(1)}h</div>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-pill">
+          <div class="text-[11px] font-bold text-theme-muted">${targetDayName} (-2w)</div>
+          <div class="text-xl sm:text-2xl font-extrabold font-mono text-theme-secondary mt-1">${twoWeeksPriorSameDayHrs.toFixed(1)}h</div>
+        </div>
+        <div class="p-3.5 rounded-2xl glass-pill">
+          <div class="text-[11px] font-bold text-theme-muted">Overall ${targetDayName} Avg</div>
+          <div class="text-xl sm:text-2xl font-extrabold font-mono text-amber-200 mt-1">${overallSameWeekdayAvg.toFixed(1)}h</div>
+        </div>
+      `;
+
+      if (typeof Chart === 'undefined') return;
+      if (weekdayComparisonChartInstance) weekdayComparisonChartInstance.destroy();
+
+      const isLight = appState.prefs.theme === 'light';
+      const tickColor = isLight ? '#1e4637' : '#dcfce7';
+      const gridColor = isLight ? 'rgba(13,40,30,0.08)' : 'rgba(220,252,231,0.12)';
+
+      weekdayComparisonChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [
+            primaryShortLabel,
+            `Prev ${targetDayName} (-1w)`,
+            `${targetDayName} (-2w)`,
+            `Overall ${targetDayName} Avg`
+          ],
+          datasets: [{
+            label: `${targetDayName} Focus Hours`,
+            data: [
+              Number(selectedDayHrs.toFixed(2)),
+              Number(prevWeekSameDayHrs.toFixed(2)),
+              Number(twoWeeksPriorSameDayHrs.toFixed(2)),
+              Number(overallSameWeekdayAvg.toFixed(2))
+            ],
+            backgroundColor: [
+              '#ffffff',
+              '#38bdf8',
+              '#a855f7',
+              '#facc15'
+            ],
+            borderRadius: 12,
+            borderSkipped: false,
+            barPercentage: 0.52
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              ticks: { color: tickColor, font: { size: 12, weight: 'bold' } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: tickColor, font: { size: 11 }, callback: v => `${v}h` },
+              grid: { color: gridColor }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.parsed.y.toFixed(2)} hrs`
+              }
+            }
+          }
+        }
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateGoalsAndKpis() {
+      const completed = appState.sessions.filter(s => s.status !== 'abandoned');
+
+      // Goal Bars
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const dow = now.getDay();
+      const startWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (dow === 0 ? 6 : dow - 1)).getTime();
+      const startMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+      const todayHrs = completed.filter(s => s.timestamp >= startToday).reduce((a, s) => a + s.durationMinutes, 0) / 60;
+      const weekHrs = completed.filter(s => s.timestamp >= startWeek).reduce((a, s) => a + s.durationMinutes, 0) / 60;
+      const monthHrs = completed.filter(s => s.timestamp >= startMonth).reduce((a, s) => a + s.durationMinutes, 0) / 60;
+
+      document.getElementById('dailyGoalProgressText').textContent = `${todayHrs.toFixed(1)} / ${appState.goals.dailyHours.toFixed(1)}h`;
+      document.getElementById('dailyGoalBar').style.width = `${Math.min(100, (todayHrs / appState.goals.dailyHours) * 100)}%`;
+
+      document.getElementById('weeklyGoalProgressText').textContent = `${weekHrs.toFixed(1)} / ${appState.goals.weeklyHours.toFixed(1)}h`;
+      document.getElementById('weeklyGoalBar').style.width = `${Math.min(100, (weekHrs / appState.goals.weeklyHours) * 100)}%`;
+
+      document.getElementById('monthlyGoalProgressText').textContent = `${monthHrs.toFixed(1)} / ${appState.goals.monthlyHours.toFixed(1)}h`;
+      document.getElementById('monthlyGoalBar').style.width = `${Math.min(100, (monthHrs / appState.goals.monthlyHours) * 100)}%`;
+
+      renderTwoWeekComparisonSection();
+    }
+
+    function renderSessionLog() {
+      const tbody = document.getElementById('sessionLogTableBody');
+      if (!tbody) return;
+      const q = (document.getElementById('logSearchInput')?.value || '').trim().toLowerCase();
+      const subFilter = document.getElementById('logSubjectFilter')?.value || 'ALL';
+
+      const rows = appState.sessions.filter(s => {
+        if (subFilter !== 'ALL' && s.subjectId !== subFilter) return false;
+        if (q) {
+          const meta = getSubjectMeta(s.subjectId);
+          const hay = `${meta.name} ${s.topicNote || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-theme-muted">
+              No study sessions recorded yet. Start a focus timer to plant your first tree!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(s => {
+        const meta = getSubjectMeta(s.subjectId);
+        const isWithered = s.status === 'abandoned';
+        const dt = new Date(s.timestamp).toLocaleString('en-US', {
+          month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+        });
+        return `
+          <tr class="hover:bg-white/5">
+            <td class="py-3 px-3 font-mono text-theme-secondary whitespace-nowrap">${dt}</td>
+            <td class="py-3 px-3 font-bold text-theme-primary whitespace-nowrap">
+              <span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style="background:${meta.color}"></span>
+              ${escapeHtml(meta.name)}
+            </td>
+            <td class="py-3 px-3 text-theme-secondary max-w-xs truncate">${escapeHtml(s.topicNote || '—')}</td>
+            <td class="py-3 px-3 font-mono font-bold text-theme-primary">${s.durationMinutes}m</td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                isWithered ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'
+              }">
+                ${isWithered ? 'Withered' : 'Planted'}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button type="button" data-del-sess="${s.id}" class="del-session-btn p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/20" title="Delete Entry">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.del-session-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.sessions = appState.sessions.filter(s => s.id !== btn.dataset.delSess);
+          savePersistedState();
+          refreshAllUI();
+          showToast('Session deleted.', 'info');
+        });
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function exportLogCsv() {
+      if (appState.sessions.length === 0) {
+        showToast('No sessions available to export.', 'warning');
+        return;
+      }
+      const header = ['Date', 'Subject', 'Duration_Minutes', 'Status', 'Topic_Note'];
+      const lines = appState.sessions.map(s => {
+        const meta = getSubjectMeta(s.subjectId);
+        return [
+          `"${new Date(s.timestamp).toISOString()}"`,
+          `"${meta.name.replace(/"/g, '""')}"`,
+          s.durationMinutes,
+          s.status,
+          `"${(s.topicNote || '').replace(/"/g, '""')}"`
+        ].join(',');
+      });
+      const blob = new Blob([[header.join(','), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `focus-forest-log-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function seedSampleSessions() {
+      // Intentionally kept empty to honor zero-demo-data default
+    }
+
+    /* ========================================================================= */
+    /* 9. FOCUS TREND CHART (DAY/WEEK/MONTH/YEAR) & WEEK-BY-WEEK DISTRIBUTION    */
+    /* ========================================================================= */
+    function renderFocusTrendChart() {
+      const canvas = document.getElementById('focusTrendCanvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const period = appState.prefs.rhythmPeriod || 'week';
+      const offset = appState.prefs.rhythmOffset || 0;
+      const bounds = getPeriodBounds(period, offset);
+
+      document.querySelectorAll('.rhythm-period-btn').forEach(btn => {
+        const active = btn.dataset.rhythm === period;
+        btn.classList.toggle('bg-emerald-500', active);
+        btn.classList.toggle('text-slate-950', active);
+      });
+
+      const rangeLabel = document.getElementById('rhythmPeriodRangeLabel');
+      const jumpInput = document.getElementById('rhythmQuickJumpInput');
+      const activeHoursBtn = document.getElementById('toggleActiveHoursOnlyBtn');
+      if (rangeLabel) rangeLabel.textContent = bounds.label;
+      if (jumpInput) {
+        jumpInput.type = bounds.inputType;
+        jumpInput.value = bounds.jumpVal;
+      }
+      if (activeHoursBtn) {
+        activeHoursBtn.classList.toggle('hidden', period !== 'day');
+        activeHoursBtn.textContent = appState.prefs.dayActiveOnly ? 'Show All 24h' : 'Active Hours Only';
+      }
+
+      const completed = appState.sessions.filter(s => s.status !== 'abandoned' && s.timestamp >= bounds.start && s.timestamp < bounds.end);
+
+      let labels = [];
+      let bucketCount = 0;
+      let getBucketIdx = () => 0;
+
+      if (period === 'day') {
+        bucketCount = 24;
+        labels = Array.from({ length: 24 }, (_, h) => {
+          const suffix = h >= 12 ? 'p' : 'a';
+          const hr = h % 12 === 0 ? 12 : h % 12;
+          return `${hr}${suffix}`;
+        });
+        getBucketIdx = ts => new Date(ts).getHours();
+      } else if (period === 'week') {
+        bucketCount = 7;
+        labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        getBucketIdx = ts => {
+          const d = new Date(ts).getDay();
+          return d === 0 ? 6 : d - 1;
+        };
+      } else if (period === 'month') {
+        const ref = new Date(bounds.start);
+        bucketCount = new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate();
+        labels = Array.from({ length: bucketCount }, (_, i) => String(i + 1));
+        getBucketIdx = ts => new Date(ts).getDate() - 1;
+      } else {
+        bucketCount = 12;
+        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        getBucketIdx = ts => new Date(ts).getMonth();
+      }
+
+      const datasets = appState.subjects.map(sub => {
+        const arr = new Array(bucketCount).fill(0);
+        completed.filter(s => s.subjectId === sub.id).forEach(s => {
+          const idx = getBucketIdx(s.timestamp);
+          if (idx >= 0 && idx < bucketCount) {
+            arr[idx] = Number((arr[idx] + s.durationMinutes / 60).toFixed(2));
+          }
+        });
+        return {
+          label: sub.name,
+          data: arr,
+          backgroundColor: sub.color,
+          borderRadius: 5,
+          borderSkipped: false
+        };
+      });
+
+      if (period === 'day' && appState.prefs.dayActiveOnly) {
+        const keepIndices = [];
+        for (let i = 0; i < bucketCount; i++) {
+          if (datasets.some(ds => ds.data[i] > 0)) keepIndices.push(i);
+        }
+        if (keepIndices.length > 0) {
+          labels = keepIndices.map(i => labels[i]);
+          datasets.forEach(ds => {
+            ds.data = keepIndices.map(i => ds.data[i]);
+          });
+        }
+      }
+
+      if (focusTrendChartInstance) focusTrendChartInstance.destroy();
+      const tickColor = appState.prefs.theme === 'light' ? '#1e4637' : '#a7f3d0';
+      const gridColor = appState.prefs.theme === 'light' ? 'rgba(13,40,30,0.08)' : 'rgba(167,243,208,0.08)';
+
+      focusTrendChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, ticks: { color: tickColor, font: { size: 11 } }, grid: { display: false } },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              ticks: { color: tickColor, font: { size: 11 }, callback: v => `${v}h` },
+              grid: { color: gridColor }
+            }
+          },
+          plugins: {
+            legend: { labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} hrs`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderSubjectDistributionChart() {
+      const canvas = document.getElementById('subjectDoughnutCanvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const offset = appState.prefs.distWeekOffset || 0;
+      const bounds = getPeriodBounds('week', offset);
+
+      document.getElementById('distWeekRangeLabel').textContent = bounds.label;
+      document.getElementById('distWeekJumpInput').value = bounds.jumpVal;
+
+      const weekSessions = appState.sessions.filter(
+        s => s.status !== 'abandoned' && s.timestamp >= bounds.start && s.timestamp < bounds.end
+      );
+
+      const totalMins = weekSessions.reduce((a, s) => a + s.durationMinutes, 0);
+      document.getElementById('distWeekTotalBadge').textContent = `${(totalMins / 60).toFixed(1)}h`;
+
+      const emptyOverlay = document.getElementById('doughnutEmptyOverlay');
+      const legendBox = document.getElementById('subjectDistributionLegend');
+
+      if (subjectDoughnutInstance) subjectDoughnutInstance.destroy();
+
+      if (totalMins === 0) {
+        if (emptyOverlay) emptyOverlay.classList.remove('hidden');
+        if (legendBox) legendBox.innerHTML = '';
+        subjectDoughnutInstance = new Chart(canvas.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Empty'],
+            datasets: [{ data: [1], backgroundColor: ['rgba(167,243,208,0.12)'], borderWidth: 0 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+            plugins: { legend: { display: false }, tooltip: { enabled: false } }
+          }
+        });
+        return;
+      }
+
+      if (emptyOverlay) emptyOverlay.classList.add('hidden');
+
+      const items = appState.subjects.map(sub => {
+        const mins = weekSessions.filter(s => s.subjectId === sub.id).reduce((a, s) => a + s.durationMinutes, 0);
+        return { sub, mins };
+      }).filter(x => x.mins > 0);
+
+      subjectDoughnutInstance = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: items.map(x => x.sub.name),
+          datasets: [{
+            data: items.map(x => Number((x.mins / 60).toFixed(2))),
+            backgroundColor: items.map(x => x.sub.color),
+            borderWidth: 2,
+            borderColor: appState.prefs.theme === 'light' ? '#ffffff' : '#0d1f17'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.label}: ${ctx.parsed.toFixed(2)}h (${Math.round((ctx.parsed * 60 / totalMins) * 100)}%)`
+              }
+            }
+          }
+        }
+      });
+
+      if (legendBox) {
+        legendBox.innerHTML = items.map(x => {
+          const pct = Math.round((x.mins / totalMins) * 100);
+          return `
+            <div class="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-xl glass-pill">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${x.sub.color}"></span>
+                <span class="font-bold text-theme-primary truncate">${escapeHtml(x.sub.name)}</span>
+              </div>
+              <span class="font-mono text-theme-secondary shrink-0">${(x.mins / 60).toFixed(1)}h (${pct}%)</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /* ========================================================================= */
+    /* 10. TAB NAVIGATION & GLOBAL REFRESH                                       */
+    /* ========================================================================= */
+    function activateTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-emerald-500', active);
+        btn.classList.toggle('text-slate-950', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('shadow-md', active);
+        btn.classList.toggle('text-theme-secondary', !active);
+      });
+
+      if (tabName === 'grove') renderForestGroveGrid();
+      if (tabName === 'analytics') {
+        updateGoalsAndKpis();
+        renderFocusTrendChart();
+        renderSubjectDistributionChart();
+        renderSessionLog();
+      }
+    }
+
+    function refreshAllUI() {
+      renderSubjectCardsAndFilters();
+      updateTimerVisuals();
+      renderForestGroveGrid();
+      updateGoalsAndKpis();
+      renderSessionLog();
+      if (!document.getElementById('tab-analytics')?.classList.contains('hidden')) {
+        renderFocusTrendChart();
+        renderSubjectDistributionChart();
+      }
+    }
+
+    /* ========================================================================= */
+    /* 11. CHROME SHORTCUT ICON GENERATOR & DOMContentLoaded INITIALIZATION      */
+    /* ========================================================================= */
+    function setupAppShortcutIconsAndManifest() {
+      try {
+        const createIconPng = size => {
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+          if (!ctx) return '';
+
+          const r = size * 0.22;
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(size - r, 0);
+          ctx.quadraticCurveTo(size, 0, size, r);
+          ctx.lineTo(size, size - r);
+          ctx.quadraticCurveTo(size, size, size - r, size);
+          ctx.lineTo(r, size);
+          ctx.quadraticCurveTo(0, size, 0, size - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+
+          const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+          bgGrad.addColorStop(0, '#10b981');
+          bgGrad.addColorStop(0.55, '#065f46');
+          bgGrad.addColorStop(1, '#06140e');
+          ctx.fillStyle = bgGrad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(size * 0.5, size * 0.48, size * 0.36, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(167, 243, 208, 0.28)';
+          ctx.lineWidth = size * 0.025;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(size * 0.5, size * 0.77, size * 0.24, size * 0.045, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#452715';
+          ctx.fill();
+
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = size * 0.055;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(size * 0.5, size * 0.76);
+          ctx.lineTo(size * 0.5, size * 0.48);
+          ctx.stroke();
+
+          ctx.fillStyle = '#059669';
+          ctx.beginPath();
+          ctx.arc(size * 0.37, size * 0.48, size * 0.13, 0, Math.PI * 2);
+          ctx.arc(size * 0.63, size * 0.48, size * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#34d399';
+          ctx.beginPath();
+          ctx.arc(size * 0.5, size * 0.37, size * 0.17, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#a7f3d0';
+          ctx.beginPath();
+          ctx.arc(size * 0.45, size * 0.33, size * 0.075, 0, Math.PI * 2);
+          ctx.fill();
+
+          return c.toDataURL('image/png');
+        };
+
+        const icon192 = createIconPng(192);
+        const icon512 = createIconPng(512);
+        const faviconEl = document.getElementById('dynamicFavicon');
+        const appleEl = document.getElementById('dynamicAppleIcon');
+        const manifestEl = document.getElementById('dynamicManifestLink');
+
+        if (faviconEl && icon192) faviconEl.href = icon192;
+        if (appleEl && icon192) appleEl.href = icon192;
+
+        if (manifestEl && icon192 && icon512) {
+          const manifestData = {
+            name: 'Focus Forest — Study Timer & Analytics Sanctuary',
+            short_name: 'Focus Forest',
+            description: 'Grow animated trees as you focus & track your study rhythm.',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#060F0B',
+            theme_color: '#08140e',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+          manifestEl.href = URL.createObjectURL(blob);
+        }
+      } catch (err) {
+        console.warn('Shortcut icon setup skipped:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupAppShortcutIconsAndManifest();
+      loadPersistedState();
+      applyThemeMode(appState.prefs.theme);
+
+      const chimeLabel = document.getElementById('chimeSoundStatusLabel');
+      if (chimeLabel) {
+        chimeLabel.textContent = appState.prefs.chimeEnabled ? 'Chime: On' : 'Chime: Off';
+      }
+
+      selectDurationMinutes(appState.prefs.durationMinutes);
+      refreshAllUI();
+      reconcileTimerClock();
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          reconcileTimerClock();
+          if (timerState.isRunning) requestWakeLockSafe();
+        }
+      });
+      window.addEventListener('focus', reconcileTimerClock);
+      window.addEventListener('pageshow', reconcileTimerClock);
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const nextTheme = appState.prefs.theme === 'light' ? 'dark' : 'light';
+        applyThemeMode(nextTheme);
+        savePersistedState();
+        if (!document.getElementById('tab-analytics').classList.contains('hidden')) {
+          renderFocusTrendChart();
+          renderSubjectDistributionChart();
+          renderTwoWeekComparisonSection();
+        }
+      });
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectDurationMinutes(Number(btn.dataset.mins)));
+      });
+
+      document.getElementById('customDurationSlider').addEventListener('input', e => {
+        selectDurationMinutes(Number(e.target.value));
+      });
+
+      document.getElementById('timerStartPauseBtn').addEventListener('click', startOrPauseTimer);
+      document.getElementById('timerMinus1mBtn').addEventListener('click', () => adjustTimerByMinutes(-1));
+      document.getElementById('timerPlus1mBtn').addEventListener('click', () => adjustTimerByMinutes(1));
+      document.getElementById('timerPlantEarlyBtn').addEventListener('click', plantSessionEarly);
+      document.getElementById('timerGiveUpBtn').addEventListener('click', giveUpOrResetSession);
+
+      document.getElementById('toggleChimeSoundBtn').addEventListener('click', () => {
+        appState.prefs.chimeEnabled = !appState.prefs.chimeEnabled;
+        savePersistedState();
+        const lbl = document.getElementById('chimeSoundStatusLabel');
+        if (lbl) lbl.textContent = appState.prefs.chimeEnabled ? 'Chime: On' : 'Chime: Off';
+        if (appState.prefs.chimeEnabled) soundscape.playCompletionChime();
+      });
+
+      document.getElementById('toggleRainBtn').addEventListener('click', () => soundscape.toggleRain());
+      document.getElementById('rainVolumeSlider').addEventListener('input', e => soundscape.setRainVolume(Number(e.target.value)));
+      document.getElementById('toggleWindBtn').addEventListener('click', () => soundscape.toggleWind());
+      document.getElementById('windVolumeSlider').addEventListener('input', e => soundscape.setWindVolume(Number(e.target.value)));
+
+      const goalPanel = document.getElementById('goalEditorPanel');
+      document.getElementById('toggleEditGoalsBtn').addEventListener('click', () => {
+        document.getElementById('goalDailyInput').value = appState.goals.dailyHours;
+        document.getElementById('goalWeeklyInput').value = appState.goals.weeklyHours;
+        document.getElementById('goalMonthlyInput').value = appState.goals.monthlyHours;
+        goalPanel.classList.toggle('hidden');
+      });
+
+      document.getElementById('cancelGoalsBtn').addEventListener('click', () => goalPanel.classList.add('hidden'));
+
+      document.getElementById('saveGoalsBtn').addEventListener('click', () => {
+        appState.goals.dailyHours = Math.max(0.5, Number(document.getElementById('goalDailyInput').value) || 4);
+        appState.goals.weeklyHours = Math.max(1, Number(document.getElementById('goalWeeklyInput').value) || 25);
+        appState.goals.monthlyHours = Math.max(5, Number(document.getElementById('goalMonthlyInput').value) || 100);
+        savePersistedState();
+        goalPanel.classList.add('hidden');
+        updateGoalsAndKpis();
+        showToast('Study goals updated!', 'success');
+      });
+
+      const manageModal = document.getElementById('manageSubjectsModal');
+      const openManageSubjects = () => {
+        renderManageSubjectsRows();
+        manageModal.classList.remove('hidden');
+        manageModal.classList.add('flex');
+      };
+      document.getElementById('headerManageSubjectsBtn').addEventListener('click', openManageSubjects);
+      document.getElementById('cardManageSubjectsBtn').addEventListener('click', openManageSubjects);
+      document.getElementById('stageSpeciesPickerBtn').addEventListener('click', openManageSubjects);
+      document.getElementById('closeManageSubjectsBtn').addEventListener('click', () => {
+        manageModal.classList.add('hidden');
+        manageModal.classList.remove('flex');
+      });
+
+      document.querySelectorAll('.color-swatch').forEach(swatch => {
+        swatch.addEventListener('click', () => {
+          const col = swatch.dataset.color;
+          document.getElementById('newSubjectColorInput').value = col;
+          document.querySelectorAll('.color-swatch').forEach(s => {
+            s.classList.remove('ring-2', 'ring-white', 'scale-110');
+            s.classList.add('opacity-80');
+          });
+          swatch.classList.add('ring-2', 'ring-white', 'scale-110');
+          swatch.classList.remove('opacity-80');
+        });
+      });
+
+      document.getElementById('addSubjectForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const nameInput = document.getElementById('newSubjectNameInput');
+        const speciesSelect = document.getElementById('newSubjectSpeciesSelect');
+        const colorInput = document.getElementById('newSubjectColorInput');
+        const name = (nameInput.value || '').trim();
+        if (!name) return;
+
+        const newSub = {
+          id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+          name,
+          color: colorInput.value || '#10b981',
+          species: speciesSelect.value || 'cypress'
+        };
+
+        appState.subjects.push(newSub);
+        appState.prefs.selectedSubjectId = newSub.id;
+        timerState.subjectId = newSub.id;
+        nameInput.value = '';
+        savePersistedState();
+        renderManageSubjectsRows();
+        refreshAllUI();
+        showToast(`Added "${newSub.name}" (${SPECIES_INFO[newSub.species]?.name || 'Bald Cypress'}).`, 'success');
+      });
+
+      document.querySelectorAll('.rhythm-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.prefs.rhythmPeriod = btn.dataset.rhythm;
+          appState.prefs.rhythmOffset = 0;
+          savePersistedState();
+          renderFocusTrendChart();
+        });
+      });
+
+      document.getElementById('rhythmPrevBtn').addEventListener('click', () => {
+        appState.prefs.rhythmOffset = (appState.prefs.rhythmOffset || 0) - 1;
+        renderFocusTrendChart();
+      });
+
+      document.getElementById('rhythmNextBtn').addEventListener('click', () => {
+        if ((appState.prefs.rhythmOffset || 0) < 0) {
+          appState.prefs.rhythmOffset += 1;
+          renderFocusTrendChart();
+        }
+      });
+
+      document.getElementById('rhythmResetCurrentBtn').addEventListener('click', () => {
+        appState.prefs.rhythmOffset = 0;
+        renderFocusTrendChart();
+      });
+
+      document.getElementById('rhythmQuickJumpInput').addEventListener('change', e => {
+        const val = e.target.value;
+        if (!val) return;
+        const now = new Date();
+        const period = appState.prefs.rhythmPeriod;
+
+        if (period === 'day') {
+          const [yy, mm, dd] = val.split('-').map(Number);
+          const picked = new Date(yy, mm - 1, dd);
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          appState.prefs.rhythmOffset = Math.min(0, Math.round((picked - today) / 86400000));
+        } else if (period === 'week') {
+          const [yy, mm, dd] = val.split('-').map(Number);
+          const picked = new Date(yy, mm - 1, dd);
+          const getMonday = d => {
+            const dow = d.getDay();
+            const off = dow === 0 ? -6 : 1 - dow;
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate() + off);
+          };
+          appState.prefs.rhythmOffset = Math.min(0, Math.round((getMonday(picked) - getMonday(now)) / (7 * 86400000)));
+        } else if (period === 'month') {
+          const [yy, mm] = val.split('-').map(Number);
+          appState.prefs.rhythmOffset = Math.min(0, (yy - now.getFullYear()) * 12 + ((mm - 1) - now.getMonth()));
+        } else {
+          const [yy] = val.split('-').map(Number);
+          appState.prefs.rhythmOffset = Math.min(0, yy - now.getFullYear());
+        }
+
+        renderFocusTrendChart();
+      });
+
+      document.getElementById('toggleActiveHoursOnlyBtn').addEventListener('click', () => {
+        appState.prefs.dayActiveOnly = !appState.prefs.dayActiveOnly;
+        savePersistedState();
+        renderFocusTrendChart();
+      });
+
+      document.getElementById('distPrevWeekBtn').addEventListener('click', () => {
+        appState.prefs.distWeekOffset = (appState.prefs.distWeekOffset || 0) - 1;
+        renderSubjectDistributionChart();
+      });
+
+      document.getElementById('distNextWeekBtn').addEventListener('click', () => {
+        if ((appState.prefs.distWeekOffset || 0) < 0) {
+          appState.prefs.distWeekOffset += 1;
+          renderSubjectDistributionChart();
+        }
+      });
+
+      document.getElementById('distResetWeekBtn').addEventListener('click', () => {
+        appState.prefs.distWeekOffset = 0;
+        renderSubjectDistributionChart();
+      });
+
+      document.getElementById('distWeekJumpInput').addEventListener('change', e => {
+        const val = e.target.value;
+        if (!val) return;
+        const now = new Date();
+        const [yy, mm, dd] = val.split('-').map(Number);
+        const picked = new Date(yy, mm - 1, dd);
+        const getMonday = d => {
+          const dow = d.getDay();
+          const off = dow === 0 ? -6 : 1 - dow;
+          return new Date(d.getFullYear(), d.getMonth(), d.getDate() + off);
+        };
+        appState.prefs.distWeekOffset = Math.min(0, Math.round((getMonday(picked) - getMonday(now)) / (7 * 86400000)));
+        renderSubjectDistributionChart();
+      });
+
+      document.getElementById('weekdayPrevDayBtn').addEventListener('click', () => {
+        appState.prefs.weekdayCompareOffset = (appState.prefs.weekdayCompareOffset || 0) - 1;
+        renderTwoWeekComparisonSection();
+      });
+
+      document.getElementById('weekdayNextDayBtn').addEventListener('click', () => {
+        if ((appState.prefs.weekdayCompareOffset || 0) < 0) {
+          appState.prefs.weekdayCompareOffset += 1;
+          renderTwoWeekComparisonSection();
+        }
+      });
+
+      document.getElementById('weekdayResetTodayBtn').addEventListener('click', () => {
+        appState.prefs.weekdayCompareOffset = 0;
+        renderTwoWeekComparisonSection();
+      });
+
+      document.getElementById('weekdayJumpDateInput').addEventListener('change', e => {
+        const val = e.target.value;
+        if (!val) return;
+        const now = new Date();
+        const [yy, mm, dd] = val.split('-').map(Number);
+        const picked = new Date(yy, mm - 1, dd);
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        appState.prefs.weekdayCompareOffset = Math.min(0, Math.round((picked - today) / 86400000));
+        renderTwoWeekComparisonSection();
+      });
+
+      document.getElementById('groveSubjectFilter').addEventListener('change', renderForestGroveGrid);
+      document.getElementById('groveStatusFilter').addEventListener('change', renderForestGroveGrid);
+
+      document.querySelectorAll('.grove-period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.prefs.grovePeriod = btn.dataset.grovePeriod;
+          appState.prefs.groveOffset = 0;
+          savePersistedState();
+          renderForestGroveGrid();
+        });
+      });
+
+      document.getElementById('grovePrevBtn').addEventListener('click', () => {
+        appState.prefs.groveOffset = (appState.prefs.groveOffset || 0) - 1;
+        renderForestGroveGrid();
+      });
+
+      document.getElementById('groveNextBtn').addEventListener('click', () => {
+        if ((appState.prefs.groveOffset || 0) < 0) {
+          appState.prefs.groveOffset += 1;
+          renderForestGroveGrid();
+        }
+      });
+
+      document.getElementById('groveResetBtn').addEventListener('click', () => {
+        appState.prefs.groveOffset = 0;
+        renderForestGroveGrid();
+      });
+
+      document.getElementById('groveQuickJumpInput').addEventListener('change', e => {
+        const val = e.target.value;
+        if (!val) return;
+        const now = new Date();
+        const period = appState.prefs.grovePeriod || 'month';
+
+        if (period === 'day') {
+          const [yy, mm, dd] = val.split('-').map(Number);
+          const picked = new Date(yy, mm - 1, dd);
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          appState.prefs.groveOffset = Math.min(0, Math.round((picked - today) / 86400000));
+        } else if (period === 'week') {
+          const [yy, mm, dd] = val.split('-').map(Number);
+          const picked = new Date(yy, mm - 1, dd);
+          const getMonday = d => {
+            const dow = d.getDay();
+            const off = dow === 0 ? -6 : 1 - dow;
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate() + off);
+          };
+          appState.prefs.groveOffset = Math.min(0, Math.round((getMonday(picked) - getMonday(now)) / (7 * 86400000)));
+        } else if (period === 'month') {
+          const [yy, mm] = val.split('-').map(Number);
+          appState.prefs.groveOffset = Math.min(0, (yy - now.getFullYear()) * 12 + ((mm - 1) - now.getMonth()));
+        } else {
+          const [yy] = val.split('-').map(Number);
+          appState.prefs.groveOffset = Math.min(0, yy - now.getFullYear());
+        }
+
+        renderForestGroveGrid();
+      });
+
+      document.getElementById('logSearchInput').addEventListener('input', renderSessionLog);
+      document.getElementById('logSubjectFilter').addEventListener('change', renderSessionLog);
+      document.getElementById('exportCsvBtn').addEventListener('click', exportLogCsv);
+      document.getElementById('seedSampleDataBtn').addEventListener('click', seedSampleSessions);
+
+      document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+        showConfirmDialog({
+          title: 'Clear All Study Sessions?',
+          message: 'This will remove all planted trees and session log entries from local storage.',
+          confirmLabel: 'Clear All',
+          onConfirm: () => {
+            appState.sessions = [];
+            savePersistedState();
+            refreshAllUI();
+            showToast('Cleared all sessions.', 'info');
+          }
+        });
+      });
+
+      document.getElementById('confirmModalCancelBtn').addEventListener('click', hideConfirmDialog);
+      document.getElementById('confirmModalProceedBtn').addEventListener('click', () => {
+        if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+        hideConfirmDialog();
+      });
+
+      document.getElementById('closeTreeDetailBtn').addEventListener('click', () => {
+        const m = document.getElementById('treeDetailModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
